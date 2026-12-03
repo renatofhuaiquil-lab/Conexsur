@@ -11,7 +11,11 @@ export function ProveedorAuth({ children }) {
 
   // Al abrir la app se consulta si ya existe una sesión válida (cookie).
   useEffect(() => {
-    api.get('/auth/me').then((r) => setUsuario(r.usuario)).catch(() => setUsuario(null)).finally(() => setCargando(false));
+    api
+      .get('/auth/me')
+      .then((r) => setUsuario(r.usuario))
+      .catch(() => setUsuario(null))
+      .finally(() => setCargando(false));
   }, []);
 
   const iniciarSesion = useCallback(async (correo, clave) => {
@@ -25,9 +29,5 @@ export function ProveedorAuth({ children }) {
     setUsuario(null);
   }, []);
 
-  return (
-    <AuthContexto.Provider value={{ usuario, cargando, iniciarSesion, cerrarSesion }}>
-      {children}
-    </AuthContexto.Provider>
-  );
+  return <AuthContexto.Provider value={{ usuario, cargando, iniciarSesion, cerrarSesion }}>{children}</AuthContexto.Provider>;
 }

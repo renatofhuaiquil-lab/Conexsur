@@ -11,8 +11,11 @@ const BOTON = {
 };
 export function Boton({ variante = 'primario', icono: Icono, cargando = false, className = '', children, ...props }) {
   return (
-    <button {...props} disabled={props.disabled || cargando}
-      className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed ${BOTON[variante]} ${className}`}>
+    <button
+      {...props}
+      disabled={props.disabled || cargando}
+      className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed ${BOTON[variante]} ${className}`}
+    >
       {cargando ? <Loader2 size={16} className="animate-spin" aria-hidden /> : Icono && <Icono size={16} aria-hidden />}
       {children}
     </button>
@@ -20,18 +23,38 @@ export function Boton({ variante = 'primario', icono: Icono, cargando = false, c
 }
 
 const TONOS = {
-  verde: 'bg-coihue-50 text-coihue-600', rojo: 'bg-copihue-50 text-copihue-600', ambar: 'bg-ambar-50 text-ambar-600',
-  lago: 'bg-lago-50 text-lago-700', gris: 'bg-niebla-100 text-pizarra-700',
+  verde: 'bg-coihue-50 text-coihue-600',
+  rojo: 'bg-copihue-50 text-copihue-600',
+  ambar: 'bg-ambar-50 text-ambar-600',
+  lago: 'bg-lago-50 text-lago-700',
+  gris: 'bg-niebla-100 text-pizarra-700',
 };
 export function Insignia({ tono = 'gris', children }) {
-  return <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${TONOS[tono]}`}>
-    <span className="size-1.5 rounded-full bg-current" aria-hidden />{children}</span>;
+  return (
+    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${TONOS[tono]}`}>
+      <span className="size-1.5 rounded-full bg-current" aria-hidden />
+      {children}
+    </span>
+  );
 }
 
 export function Avatar({ nombre, tam = 'md' }) {
-  const iniciales = nombre.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
+  const iniciales = nombre
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0])
+    .join('')
+    .toUpperCase();
   const tamano = tam === 'lg' ? 'size-14 text-lg' : tam === 'sm' ? 'size-8 text-xs' : 'size-10 text-sm';
-  return <span aria-hidden className={`inline-flex ${tamano} shrink-0 items-center justify-center rounded-full bg-fiordo-800 font-display font-semibold text-white`}>{iniciales}</span>;
+  return (
+    <span
+      aria-hidden
+      className={`inline-flex ${tamano} shrink-0 items-center justify-center rounded-full bg-fiordo-800 font-display font-semibold text-white`}
+    >
+      {iniciales}
+    </span>
+  );
 }
 
 export function Campo({ etiqueta, ayuda, error, children }) {
@@ -44,24 +67,67 @@ export function Campo({ etiqueta, ayuda, error, children }) {
     </label>
   );
 }
-export const claseInput = 'w-full rounded-lg border border-niebla-300 bg-white px-3 py-2.5 text-sm text-pizarra-900 placeholder:text-pizarra-500/70 focus:border-lago-500';
+export const claseInput =
+  'w-full rounded-lg border border-niebla-300 bg-white px-3 py-2.5 text-sm text-pizarra-900 placeholder:text-pizarra-500/70 focus:border-lago-500';
+
+/** Controles de paginación de un listado (RNF-11). `paginacion` es el objeto que entrega la API. */
+export function Paginador({ paginacion, onCambiar }) {
+  if (!paginacion || paginacion.paginas <= 1) return null;
+  const { pagina, paginas, total, porPagina } = paginacion;
+  const desde = (pagina - 1) * porPagina + 1;
+  const hasta = Math.min(pagina * porPagina, total);
+  return (
+    <nav
+      aria-label="Paginación"
+      className="flex flex-wrap items-center justify-between gap-3 border-t border-niebla-200 px-5 py-3 text-sm text-pizarra-500"
+    >
+      <span className="cifras">
+        {desde}–{hasta} de {total}
+      </span>
+      <div className="flex items-center gap-2">
+        <Boton type="button" variante="borde" disabled={pagina <= 1} onClick={() => onCambiar(pagina - 1)}>
+          Anterior
+        </Boton>
+        <span className="cifras">
+          Página {pagina} de {paginas}
+        </span>
+        <Boton type="button" variante="borde" disabled={pagina >= paginas} onClick={() => onCambiar(pagina + 1)}>
+          Siguiente
+        </Boton>
+      </div>
+    </nav>
+  );
+}
 
 export function Cargando({ texto = 'Cargando…' }) {
-  return <div role="status" className="flex items-center gap-2 p-6 text-sm text-pizarra-500"><Loader2 size={16} className="animate-spin" aria-hidden />{texto}</div>;
+  return (
+    <div role="status" className="flex items-center gap-2 p-6 text-sm text-pizarra-500">
+      <Loader2 size={16} className="animate-spin" aria-hidden />
+      {texto}
+    </div>
+  );
 }
 export function ErrorCaja({ mensaje, reintentar }) {
   return (
     <div role="alert" className="m-4 rounded-lg border border-copihue-600/25 bg-copihue-50 p-4 text-sm text-copihue-600">
       <p className="font-semibold">No se pudo cargar la información.</p>
       <p className="mt-1">{mensaje}</p>
-      {reintentar && <Boton variante="borde" className="mt-3" onClick={reintentar}>Reintentar</Boton>}
+      {reintentar && (
+        <Boton variante="borde" className="mt-3" onClick={reintentar}>
+          Reintentar
+        </Boton>
+      )}
     </div>
   );
 }
 export function Vacio({ icono: Icono, titulo, texto, children }) {
   return (
     <div className="flex flex-col items-center px-6 py-12 text-center">
-      {Icono && <span className="mb-3 inline-flex size-12 items-center justify-center rounded-full bg-niebla-100 text-pizarra-500"><Icono size={22} aria-hidden /></span>}
+      {Icono && (
+        <span className="mb-3 inline-flex size-12 items-center justify-center rounded-full bg-niebla-100 text-pizarra-500">
+          <Icono size={22} aria-hidden />
+        </span>
+      )}
       <p className="font-display text-base font-semibold">{titulo}</p>
       {texto && <p className="mt-1 max-w-sm text-sm text-pizarra-500">{texto}</p>}
       {children && <div className="mt-4">{children}</div>}
@@ -81,10 +147,25 @@ export function Panel({ titulo, subtitulo, onCerrar, children }) {
   return (
     <div className="fixed inset-0 z-40 flex justify-end">
       <div className="absolute inset-0 bg-fiordo-950/45" onClick={onCerrar} aria-hidden />
-      <aside role="dialog" aria-modal="true" aria-label={titulo} className="entra-derecha relative flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label={titulo}
+        className="entra-derecha relative flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+      >
         <header className="flex items-start justify-between gap-3 border-b border-niebla-200 px-5 py-4">
-          <div><h2 className="font-display text-lg font-semibold">{titulo}</h2>{subtitulo && <p className="text-sm text-pizarra-500">{subtitulo}</p>}</div>
-          <button ref={botonCerrar} onClick={onCerrar} aria-label="Cerrar" className="rounded-md p-1.5 text-pizarra-500 hover:bg-niebla-100"><X size={18} /></button>
+          <div>
+            <h2 className="font-display text-lg font-semibold">{titulo}</h2>
+            {subtitulo && <p className="text-sm text-pizarra-500">{subtitulo}</p>}
+          </div>
+          <button
+            ref={botonCerrar}
+            onClick={onCerrar}
+            aria-label="Cerrar"
+            className="rounded-md p-1.5 text-pizarra-500 hover:bg-niebla-100"
+          >
+            <X size={18} />
+          </button>
         </header>
         <div className="flex-1 overflow-y-auto px-5 py-5">{children}</div>
       </aside>

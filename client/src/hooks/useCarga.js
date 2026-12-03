@@ -12,6 +12,8 @@ export function useCarga(funcion, dependencias = []) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, dependencias);
-  useEffect(() => { recargar(); }, [recargar]);
+  useEffect(() => {
+    recargar();
+  }, [recargar]);
   return { ...estado, recargar };
 }

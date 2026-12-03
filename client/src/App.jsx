@@ -9,11 +9,16 @@ import Resumen from './paginas/admin/Resumen.jsx';
 import Clientes from './paginas/admin/Clientes.jsx';
 import FichaCliente from './paginas/admin/FichaCliente.jsx';
 import CalendarioAdmin from './paginas/admin/CalendarioAdmin.jsx';
+import PagosAdmin from './paginas/admin/Pagos.jsx';
 import AgendaTecnico from './paginas/tecnico/AgendaTecnico.jsx';
 import Inicio from './paginas/portal/Inicio.jsx';
 import Visitas from './paginas/portal/Visitas.jsx';
 import NuevaVisita from './paginas/portal/NuevaVisita.jsx';
 import Pagos from './paginas/portal/Pagos.jsx';
+import Tienda from './paginas/portal/Tienda.jsx';
+import MisPedidos from './paginas/portal/Pedidos.jsx';
+import PedidosAdmin from './paginas/admin/Pedidos.jsx';
+import Catalogo from './paginas/admin/Catalogo.jsx';
 
 function Raiz() {
   const { usuario, cargando } = useAuth();
@@ -31,6 +36,9 @@ export default function App() {
           <Route path="/admin/clientes" element={<Clientes />} />
           <Route path="/admin/clientes/:id" element={<FichaCliente />} />
           <Route path="/admin/calendario" element={<CalendarioAdmin />} />
+          <Route path="/admin/pagos" element={<PagosAdmin />} />
+          <Route path="/admin/pedidos" element={<PedidosAdmin />} />
+          <Route path="/admin/catalogo" element={<Catalogo />} />
         </Route>
       </Route>
       <Route element={<RutaProtegida roles={['tecnico']} />}>
@@ -44,6 +52,8 @@ export default function App() {
           <Route path="/portal/visitas" element={<Visitas />} />
           <Route path="/portal/visitas/nueva" element={<NuevaVisita />} />
           <Route path="/portal/pagos" element={<Pagos />} />
+          <Route path="/portal/tienda" element={<Tienda />} />
+          <Route path="/portal/pedidos" element={<MisPedidos />} />
         </Route>
       </Route>
       <Route path="*" element={<Raiz />} />

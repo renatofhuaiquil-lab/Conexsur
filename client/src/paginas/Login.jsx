@@ -25,7 +25,8 @@ export default function Login() {
 
   async function enviar(e) {
     e.preventDefault();
-    setError(''); setEnviando(true);
+    setError('');
+    setEnviando(true);
     try {
       const u = await iniciarSesion(correo, clave);
       navegar(rutaInicio(u.rol), { replace: true });
@@ -47,38 +48,78 @@ export default function Login() {
         <Marca claro tam={34} />
         <div className="relative max-w-md">
           <h1 className="font-display text-4xl font-bold leading-tight">Tu internet, tus visitas y tus pagos en un solo lugar.</h1>
-          <p className="mt-4 text-base text-niebla-300">Gestión de clientes, agenda técnica y cobros para el servicio de conectividad en el sur de Chile.</p>
+          <p className="mt-4 text-base text-niebla-300">
+            Gestión de clientes, agenda técnica y cobros para el servicio de conectividad en el sur de Chile.
+          </p>
         </div>
         <p className="relative text-sm text-niebla-300">Plataforma CONEXSUR</p>
       </section>
 
       <section className="flex items-center justify-center px-6 py-12">
         <form onSubmit={enviar} className="w-full max-w-sm space-y-5">
-          <div className="lg:hidden"><Marca /></div>
+          <div className="lg:hidden">
+            <Marca />
+          </div>
           <div>
             <h2 className="font-display text-2xl font-bold">Iniciar sesión</h2>
             <p className="mt-1 text-sm text-pizarra-500">Ingresa con la cuenta que te entregó CONEXSUR.</p>
           </div>
           <Campo etiqueta="Correo">
-            <input type="email" required autoComplete="username" value={correo} onChange={(e) => setCorreo(e.target.value)} className={claseInput} placeholder="nombre@correo.cl" />
+            <input
+              type="email"
+              required
+              autoComplete="username"
+              value={correo}
+              onChange={(e) => setCorreo(e.target.value)}
+              className={claseInput}
+              placeholder="nombre@correo.cl"
+            />
           </Campo>
           <Campo etiqueta="Clave">
             <div className="relative">
-              <input type={verClave ? 'text' : 'password'} required autoComplete="current-password" value={clave} onChange={(e) => setClave(e.target.value)} className={`${claseInput} pr-11`} />
-              <button type="button" onClick={() => setVerClave((v) => !v)} aria-label={verClave ? 'Ocultar clave' : 'Mostrar clave'}
-                className="absolute inset-y-0 right-0 px-3 text-pizarra-500 hover:text-pizarra-900">{verClave ? <EyeOff size={18} /> : <Eye size={18} />}</button>
+              <input
+                type={verClave ? 'text' : 'password'}
+                required
+                autoComplete="current-password"
+                value={clave}
+                onChange={(e) => setClave(e.target.value)}
+                className={`${claseInput} pr-11`}
+              />
+              <button
+                type="button"
+                onClick={() => setVerClave((v) => !v)}
+                aria-label={verClave ? 'Ocultar clave' : 'Mostrar clave'}
+                className="absolute inset-y-0 right-0 px-3 text-pizarra-500 hover:text-pizarra-900"
+              >
+                {verClave ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
             </div>
           </Campo>
-          {error && <p role="alert" className="rounded-lg bg-copihue-50 px-3 py-2 text-sm text-copihue-600">{error}</p>}
-          <Boton type="submit" cargando={enviando} icono={LogIn} className="w-full">{enviando ? 'Ingresando…' : 'Ingresar'}</Boton>
+          {error && (
+            <p role="alert" className="rounded-lg bg-copihue-50 px-3 py-2 text-sm text-copihue-600">
+              {error}
+            </p>
+          )}
+          <Boton type="submit" cargando={enviando} icono={LogIn} className="w-full">
+            {enviando ? 'Ingresando…' : 'Ingresar'}
+          </Boton>
 
           {import.meta.env.DEV && (
             <div className="rounded-lg border border-dashed border-niebla-300 p-3">
               <p className="text-xs font-semibold text-pizarra-500">Cuentas de demostración (clave Demo1234!)</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {DEMO.map((d) => (
-                  <button key={d.correo} type="button" onClick={() => { setCorreo(d.correo); setClave('Demo1234!'); }}
-                    className="rounded-md bg-niebla-100 px-2.5 py-1 text-xs font-semibold text-pizarra-700 hover:bg-niebla-200">{d.texto}</button>
+                  <button
+                    key={d.correo}
+                    type="button"
+                    onClick={() => {
+                      setCorreo(d.correo);
+                      setClave('Demo1234!');
+                    }}
+                    className="rounded-md bg-niebla-100 px-2.5 py-1 text-xs font-semibold text-pizarra-700 hover:bg-niebla-200"
+                  >
+                    {d.texto}
+                  </button>
                 ))}
               </div>
             </div>

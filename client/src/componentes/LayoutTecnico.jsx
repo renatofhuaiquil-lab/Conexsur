@@ -12,10 +12,18 @@ export default function LayoutTecnico() {
         <div className="flex items-center gap-3">
           <span className="hidden text-sm text-niebla-300 sm:inline">{usuario.nombre}</span>
           <Avatar nombre={usuario.nombre} tam="sm" />
-          <button onClick={cerrarSesion} aria-label="Cerrar sesión" className="rounded-md p-2 text-niebla-300 hover:bg-white/10 hover:text-white"><LogOut size={18} /></button>
+          <button
+            onClick={cerrarSesion}
+            aria-label="Cerrar sesión"
+            className="rounded-md p-2 text-niebla-300 hover:bg-white/10 hover:text-white"
+          >
+            <LogOut size={18} />
+          </button>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-8"><Outlet /></main>
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-8">
+        <Outlet />
+      </main>
     </div>
   );
 }

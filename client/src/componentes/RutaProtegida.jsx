@@ -3,7 +3,7 @@ import { Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from '../contexto/AuthContexto.jsx';
 import { Cargando } from './ui.jsx';
 
-export const rutaInicio = (rol) => ({ administrador: '/admin', tecnico: '/tecnico', cliente: '/portal' }[rol] ?? '/login');
+export const rutaInicio = (rol) => ({ administrador: '/admin', tecnico: '/tecnico', cliente: '/portal' })[rol] ?? '/login';
 
 export default function RutaProtegida({ roles }) {
   const { usuario, cargando } = useAuth();

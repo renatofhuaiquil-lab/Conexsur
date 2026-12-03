@@ -19,3 +19,20 @@ export const ESTADOS_BOLETA = {
   vencida: { texto: 'Vencida', tono: 'rojo' },
   pagada: { texto: 'Pagada', tono: 'verde' },
 };
+export const ESTADOS_PAGO = {
+  en_revision: { texto: 'En revisión', tono: 'ambar' },
+  por_rendir: { texto: 'Por rendir', tono: 'lago' },
+  aprobado: { texto: 'Aprobado', tono: 'verde' },
+  rechazado: { texto: 'Rechazado', tono: 'rojo' },
+  anulado: { texto: 'Anulado', tono: 'gris' },
+  fraude: { texto: 'Fraude', tono: 'rojo' },
+};
+export const METODOS_PAGO = { transferencia: 'Transferencia', efectivo: 'Efectivo' };
+export const ESTADOS_PEDIDO = {
+  solicitado: { texto: 'Solicitado', tono: 'ambar' },
+  confirmado: { texto: 'Confirmado', tono: 'lago' },
+  despachado: { texto: 'En camino', tono: 'lago' },
+  entregado: { texto: 'Entregado', tono: 'verde' },
+  cancelado: { texto: 'Cancelado', tono: 'gris' },
+};
+export const TIPOS_PRODUCTO = { equipo: 'Equipo', servicio: 'Servicio' };
