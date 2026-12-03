@@ -30,10 +30,31 @@ services:
       JWT_SECRETO: ${JWT_SECRETO}
       JWT_EXPIRA_HORAS: 8
       ORIGEN_CLIENTE: ${ORIGEN_CLIENTE}
-      MP_ACCESS_TOKEN: ${MP_ACCESS_TOKEN:-}
-      MP_WEBHOOK_SECRETO: ${MP_WEBHOOK_SECRETO:-}
+      TRANSFERENCIA_BANCO: ${TRANSFERENCIA_BANCO:?Define TRANSFERENCIA_BANCO en .env}
+      TRANSFERENCIA_TIPO_CUENTA: ${TRANSFERENCIA_TIPO_CUENTA:?Define TRANSFERENCIA_TIPO_CUENTA en .env}
+      TRANSFERENCIA_NUMERO: ${TRANSFERENCIA_NUMERO:?Define TRANSFERENCIA_NUMERO en .env}
+      TRANSFERENCIA_TITULAR: ${TRANSFERENCIA_TITULAR:?Define TRANSFERENCIA_TITULAR en .env}
+      TRANSFERENCIA_RUT: ${TRANSFERENCIA_RUT:?Define TRANSFERENCIA_RUT en .env}
+      TRANSFERENCIA_CORREO: ${TRANSFERENCIA_CORREO:?Define TRANSFERENCIA_CORREO en .env}
     # Aplica las migraciones y luego inicia la API.
     command: ["sh", "-c", "node src/db/migrar.js && node src/index.js"]
+
+  # Respaldo diario de la base de datos (RNF-08): se conservan los 7 más recientes en el volumen "respaldos".
+  # Restauración: ops/restaurar.sh. Prueba completa: ops/probar-restauracion.sh.
+  respaldo:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${DB_USUARIO}:${DB_CLAVE}@db:5432/${DB_NOMBRE}
+      HORA_RESPALDO: ${HORA_RESPALDO:-06} # hora del contenedor (UTC); 06 equivale a las 02:00 o 03:00 en Chile
+      RETENCION: 7
+    volumes:
+      - ./ops:/ops:ro
+      - respaldos:/respaldos
+    command: ["sh", "/ops/respaldo-diario.sh"]
 
   web:
     build: ./client
@@ -45,3 +66,4 @@ services:
 
 volumes:
   datos_pg:
+  respaldos:

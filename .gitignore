@@ -6,3 +6,7 @@ dist
 .env.*
 !.env.example
 !.env.test.example
+
+# Certificados y archivos del desafío de Let's Encrypt: nunca se suben.
+certs/
+certbot-web/

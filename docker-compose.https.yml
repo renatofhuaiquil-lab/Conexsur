@@ -1,0 +1,12 @@
+# Complemento para producción con HTTPS. Uso:
+#   docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build
+# Requiere los certificados en ./certs (fullchain.pem y privkey.pem). Ver docs/DESPLIEGUE_HTTPS.md.
+services:
+  web:
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./client/nginx.https.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+      - ./certbot-web:/var/www/certbot:ro
