@@ -6,13 +6,18 @@ import { hashearClave } from '../src/utilidades/claves.js';
 
 export async function prepararBd() {
   await migrar();
-  await pool.query('TRUNCATE auditoria, eventos_mercadopago, pagos, boletas, visitas, clientes, usuarios RESTART IDENTITY CASCADE');
+  await pool.query(
+    'TRUNCATE auditoria, pago_boletas, pagos, comprobantes, boletas, visitas, pedido_items, pedidos, productos, clientes, usuarios RESTART IDENTITY CASCADE',
+  );
 }
 
 export async function crearUsuario(correo, rol, clave = 'Clave1234!') {
-  const { rows } = await pool.query(
-    'INSERT INTO usuarios (correo, clave_hash, rol, nombre) VALUES ($1,$2,$3,$4) RETURNING id',
-    [correo, await hashearClave(clave), rol, `Usuario ${rol}`]);
+  const { rows } = await pool.query('INSERT INTO usuarios (correo, clave_hash, rol, nombre) VALUES ($1,$2,$3,$4) RETURNING id', [
+    correo,
+    await hashearClave(clave),
+    rol,
+    `Usuario ${rol}`,
+  ]);
   return rows[0].id;
 }
 
@@ -37,9 +42,26 @@ export function crearCliente(base) {
     const texto = await res.text();
     return { estado: res.status, cuerpo: texto ? JSON.parse(texto) : null, cabeceras: res.headers };
   }
+  /** Sube un archivo en binario (comprobantes). */
+  async function subir(ruta, tipo, contenido) {
+    const res = await fetch(base + ruta, {
+      method: 'POST',
+      headers: { 'content-type': tipo, ...(cookie ? { cookie } : {}) },
+      body: contenido,
+    });
+    const texto = await res.text();
+    return { estado: res.status, cuerpo: texto ? JSON.parse(texto) : null };
+  }
+  /** Descarga un archivo y devuelve sus bytes. */
+  async function descargar(ruta) {
+    const res = await fetch(base + ruta, { headers: cookie ? { cookie } : {} });
+    return { estado: res.status, tipo: res.headers.get('content-type'), bytes: Buffer.from(await res.arrayBuffer()) };
+  }
   return {
     get: (r) => pedir('GET', r),
     post: (r, c, h) => pedir('POST', r, c, h),
     patch: (r, c) => pedir('PATCH', r, c),
+    subir,
+    descargar,
   };
 }

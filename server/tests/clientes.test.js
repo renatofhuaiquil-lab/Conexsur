@@ -13,7 +13,10 @@ before(async () => {
   admin = crearCliente(srv.base);
   await admin.post('/auth/login', { correo: 'admin@x.cl', clave: 'Clave1234!' });
 });
-after(async () => { await srv.cerrar(); await pool.end(); });
+after(async () => {
+  await srv.cerrar();
+  await pool.end();
+});
 
 test('HU-03: registra un cliente y normaliza el RUT', async () => {
   const r = await admin.post('/clientes', datos);
@@ -33,7 +36,9 @@ test('HU-03: rechaza RUT duplicado con 409', async () => {
 });
 
 test('HU-04: ficha del cliente y cambio de estado con registro de quién y cuándo', async () => {
-  const { cuerpo: { clientes } } = await admin.get('/clientes');
+  const {
+    cuerpo: { clientes },
+  } = await admin.get('/clientes');
   const id = clientes[0].id;
   const cambio = await admin.patch(`/clientes/${id}/estado`, { estado: 'cortado' });
   assert.equal(cambio.estado, 200);

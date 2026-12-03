@@ -4,8 +4,16 @@ import { pool } from '../src/db/pool.js';
 import { prepararBd, crearUsuario, iniciarServidor, crearCliente } from './ayudas.js';
 
 let srv;
-before(async () => { await prepararBd(); await crearUsuario('admin@x.cl', 'administrador'); await crearUsuario('cli@x.cl', 'cliente'); srv = await iniciarServidor(); });
-after(async () => { await srv.cerrar(); await pool.end(); });
+before(async () => {
+  await prepararBd();
+  await crearUsuario('admin@x.cl', 'administrador');
+  await crearUsuario('cli@x.cl', 'cliente');
+  srv = await iniciarServidor();
+});
+after(async () => {
+  await srv.cerrar();
+  await pool.end();
+});
 
 test('login correcto entrega cookie httpOnly y /me devuelve el usuario', async () => {
   const c = crearCliente(srv.base);
@@ -59,6 +67,10 @@ test('5 intentos fallidos bloquean la cuenta temporalmente', async () => {
 });
 
 test('un Origin ajeno es rechazado en métodos que modifican datos', async () => {
-  const r = await crearCliente(srv.base).post('/auth/login', { correo: 'admin@x.cl', clave: 'Clave1234!' }, { origin: 'http://sitio-malicioso.com' });
+  const r = await crearCliente(srv.base).post(
+    '/auth/login',
+    { correo: 'admin@x.cl', clave: 'Clave1234!' },
+    { origin: 'http://sitio-malicioso.com' },
+  );
   assert.equal(r.estado, 403);
 });

@@ -4,7 +4,8 @@ import { pool } from '../src/db/pool.js';
 import { prepararBd, crearUsuario, iniciarServidor, crearCliente } from './ayudas.js';
 
 let srv, admin, cliente, tecnico, tecnicoId, tecnico2Id, clienteId;
-const siguienteDiaHabil = (sumar = 3) => { // fecha futura que no sea domingo, en formato AAAA-MM-DD
+const siguienteDiaHabil = (sumar = 3) => {
+  // fecha futura que no sea domingo, en formato AAAA-MM-DD
   const d = new Date(Date.now() + sumar * 86_400_000);
   if (d.getUTCDay() === 0) d.setUTCDate(d.getUTCDate() + 1);
   return d.toISOString().slice(0, 10);
@@ -19,15 +20,22 @@ before(async () => {
   tecnico2Id = await crearUsuario('tec2@x.cl', 'tecnico');
   const usuarioCliente = await crearUsuario('cli@x.cl', 'cliente');
   const { rows } = await pool.query(
-    `INSERT INTO clientes (usuario_id, rut, nombre, direccion, comuna) VALUES ($1, '12345678-5', 'Camila Rojas', 'Calle 1', 'Osorno') RETURNING id`, [usuarioCliente]);
+    `INSERT INTO clientes (usuario_id, rut, nombre, direccion, comuna) VALUES ($1, '12345678-5', 'Camila Rojas', 'Calle 1', 'Osorno') RETURNING id`,
+    [usuarioCliente],
+  );
   clienteId = rows[0].id;
   srv = await iniciarServidor();
-  admin = crearCliente(srv.base); cliente = crearCliente(srv.base); tecnico = crearCliente(srv.base);
+  admin = crearCliente(srv.base);
+  cliente = crearCliente(srv.base);
+  tecnico = crearCliente(srv.base);
   await admin.post('/auth/login', { correo: 'admin@x.cl', clave: 'Clave1234!' });
   await cliente.post('/auth/login', { correo: 'cli@x.cl', clave: 'Clave1234!' });
   await tecnico.post('/auth/login', { correo: 'tec1@x.cl', clave: 'Clave1234!' });
 });
-after(async () => { await srv.cerrar(); await pool.end(); });
+after(async () => {
+  await srv.cerrar();
+  await pool.end();
+});
 
 let visita1;
 test('HU-07: el cliente ve franjas disponibles y solicita una visita (queda Pendiente con código)', async () => {
@@ -50,14 +58,20 @@ test('HU-07: no permite dos visitas del mismo cliente en el mismo horario', asyn
 test('HU-07: un horario sin técnicos libres deja de ofrecerse y no se puede reservar', async () => {
   // Hay 2 técnicos activos: una segunda solicitud de otro cliente llena la franja de las 10:00.
   const u2 = await crearUsuario('cli2@x.cl', 'cliente');
-  await pool.query(`INSERT INTO clientes (usuario_id, rut, nombre, direccion, comuna) VALUES ($1, '15234876-2', 'Otro', 'Calle 2', 'Osorno')`, [u2]);
+  await pool.query(
+    `INSERT INTO clientes (usuario_id, rut, nombre, direccion, comuna) VALUES ($1, '15234876-2', 'Otro', 'Calle 2', 'Osorno')`,
+    [u2],
+  );
   const otro = crearCliente(srv.base);
   await otro.post('/auth/login', { correo: 'cli2@x.cl', clave: 'Clave1234!' });
   assert.equal((await otro.post('/visitas', solicitud('10:00'))).estado, 201);
   const disp = await cliente.get(`/visitas/disponibilidad?fecha=${FECHA}`);
   assert.equal(disp.cuerpo.franjas.find((f) => f.hora === '10:00').disponible, false);
   const u3 = await crearUsuario('cli3@x.cl', 'cliente');
-  await pool.query(`INSERT INTO clientes (usuario_id, rut, nombre, direccion, comuna) VALUES ($1, '9876543-3', 'Tercero', 'Calle 3', 'Osorno')`, [u3]);
+  await pool.query(
+    `INSERT INTO clientes (usuario_id, rut, nombre, direccion, comuna) VALUES ($1, '9876543-3', 'Tercero', 'Calle 3', 'Osorno')`,
+    [u3],
+  );
   const tercero = crearCliente(srv.base);
   await tercero.post('/auth/login', { correo: 'cli3@x.cl', clave: 'Clave1234!' });
   assert.equal((await tercero.post('/visitas', solicitud('10:00'))).estado, 409);
@@ -116,9 +130,14 @@ test('GET /tecnicos lista técnicos activos solo al administrador', async () => 
 });
 
 test('HU-12 y HU-13: portal con plan, estado, boleta con alerta y próxima visita', async () => {
-  const { rows: [plan] } = await pool.query(`SELECT id FROM planes WHERE nombre = 'Fibra 600'`);
+  const {
+    rows: [plan],
+  } = await pool.query(`SELECT id FROM planes WHERE nombre = 'Fibra 600'`);
   await pool.query('UPDATE clientes SET plan_id = $1 WHERE id = $2', [plan.id, clienteId]);
-  await pool.query(`INSERT INTO boletas (cliente_id, periodo, monto_clp, vencimiento) VALUES ($1, date_trunc('month', now())::date, 19990, current_date + 3)`, [clienteId]);
+  await pool.query(
+    `INSERT INTO boletas (cliente_id, periodo, monto_clp, vencimiento) VALUES ($1, date_trunc('month', now())::date, 19990, current_date + 3)`,
+    [clienteId],
+  );
   const r = await cliente.get('/portal/inicio');
   assert.equal(r.estado, 200);
   assert.equal(r.cuerpo.cliente.planNombre, 'Fibra 600');
