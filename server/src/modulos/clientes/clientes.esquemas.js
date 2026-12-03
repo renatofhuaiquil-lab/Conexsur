@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { normalizarRut, rutEsValido } from '../../utilidades/rut.js';
+import { camposPagina } from '../../utilidades/paginacion.js';
 
 export const esquemaCrearCliente = z.object({
   rut: z.string().trim().refine(rutEsValido, 'RUT inválido.').transform(normalizarRut),
@@ -16,3 +17,5 @@ export const esquemaCambiarEstado = z.object({
 });
 
 export const esquemaIdParam = z.object({ id: z.string().uuid('Identificador inválido.') });
+
+export const esquemaListaClientes = z.object({ ...camposPagina });

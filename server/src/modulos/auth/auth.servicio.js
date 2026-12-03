@@ -29,12 +29,14 @@ export async function iniciarSesion({ correo, clave, ip }) {
   if (!(await verificarClave(clave, usuario.clave_hash))) {
     const intentos = usuario.intentos_fallidos + 1;
     const bloquear = intentos >= MAX_INTENTOS;
-    await repo.registrarFallo(
-      usuario.id,
-      bloquear ? 0 : intentos,
-      bloquear ? new Date(Date.now() + MINUTOS_BLOQUEO * 60_000) : null,
-    );
-    await registrarAuditoria({ usuarioId: usuario.id, accion: bloquear ? 'auth.cuenta_bloqueada' : 'auth.login_fallido', entidad: 'usuario', entidadId: usuario.id, ip });
+    await repo.registrarFallo(usuario.id, bloquear ? 0 : intentos, bloquear ? new Date(Date.now() + MINUTOS_BLOQUEO * 60_000) : null);
+    await registrarAuditoria({
+      usuarioId: usuario.id,
+      accion: bloquear ? 'auth.cuenta_bloqueada' : 'auth.login_fallido',
+      entidad: 'usuario',
+      entidadId: usuario.id,
+      ip,
+    });
     throw noAutenticado(MENSAJE_GENERICO);
   }
 

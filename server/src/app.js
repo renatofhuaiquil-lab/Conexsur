@@ -14,6 +14,10 @@ import visitasRutas from './modulos/visitas/visitas.rutas.js';
 import tecnicosRutas from './modulos/tecnicos/tecnicos.rutas.js';
 import portalRutas from './modulos/portal/portal.rutas.js';
 import resumenRutas from './modulos/resumen/resumen.rutas.js';
+import boletasRutas from './modulos/boletas/boletas.rutas.js';
+import pagosRutas from './modulos/pagos/pagos.rutas.js';
+import productosRutas from './modulos/productos/productos.rutas.js';
+import pedidosRutas from './modulos/pedidos/pedidos.rutas.js';
 
 export function crearApp() {
   const app = express();
@@ -37,6 +41,10 @@ export function crearApp() {
   api.use('/tecnicos', tecnicosRutas);
   api.use('/portal', portalRutas);
   api.use('/resumen', resumenRutas);
+  api.use('/boletas', boletasRutas);
+  api.use('/pagos', pagosRutas);
+  api.use('/productos', productosRutas);
+  api.use('/pedidos', pedidosRutas);
   app.use('/api', api);
 
   app.use(rutaNoEncontrada);

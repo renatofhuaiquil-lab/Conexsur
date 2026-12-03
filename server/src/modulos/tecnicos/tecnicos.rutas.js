@@ -2,11 +2,8 @@
 import { Router } from 'express';
 import { autenticar } from '../../middlewares/autenticar.js';
 import { autorizar } from '../../middlewares/autorizar.js';
-import { consultar } from '../../db/pool.js';
+import * as c from './tecnicos.controlador.js';
 
 const r = Router();
-r.get('/', autenticar, autorizar('administrador'), async (_req, res) => {
-  const { rows } = await consultar(`SELECT id, nombre FROM usuarios WHERE rol = 'tecnico' AND activo ORDER BY nombre`);
-  res.json({ tecnicos: rows });
-});
+r.get('/', autenticar, autorizar('administrador'), c.listar);
 export default r;

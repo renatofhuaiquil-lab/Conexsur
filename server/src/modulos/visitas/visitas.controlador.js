@@ -7,3 +7,5 @@ export const pendientes = async (_req, res) => res.json({ visitas: await servici
 export const mias = async (req, res) => res.json({ visitas: await servicio.listarMias(req.usuario.id) });
 export const confirmar = async (req, res) =>
   res.json({ visita: await servicio.confirmarVisita(req.params.id, req.body.tecnicoId, req.usuario.id) });
+export const realizar = async (req, res) => res.json({ visita: await servicio.realizarVisita(req.params.id, req.body.nota, req.usuario) });
+export const cancelar = async (req, res) => res.json({ visita: await servicio.cancelarVisita(req.params.id, req.usuario) });

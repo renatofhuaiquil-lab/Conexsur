@@ -2,9 +2,13 @@
 import { enTransaccion } from '../../db/pool.js';
 import { conflicto, noEncontrado } from '../../utilidades/errores.js';
 import { registrarAuditoria } from '../../utilidades/auditoria.js';
+import { metadatos } from '../../utilidades/paginacion.js';
 import * as repo from './clientes.repositorio.js';
 
-export const listarClientes = () => repo.listar();
+export async function listarClientes(pag) {
+  const [clientes, total] = await Promise.all([repo.listar(pag), repo.contar()]);
+  return { clientes, paginacion: metadatos(total, pag) };
+}
 
 export async function registrarCliente(datos, usuarioId) {
   try {
@@ -13,7 +17,7 @@ export async function registrarCliente(datos, usuarioId) {
     return cliente;
   } catch (error) {
     if (error.code === '23505') throw conflicto('Ya existe un cliente con ese RUT.'); // unique_violation
-    if (error.code === '23503') throw conflicto('El plan indicado no existe.');       // foreign_key_violation
+    if (error.code === '23503') throw conflicto('El plan indicado no existe.'); // foreign_key_violation
     throw error;
   }
 }

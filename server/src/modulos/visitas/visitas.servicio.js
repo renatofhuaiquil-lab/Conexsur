@@ -10,9 +10,7 @@ const esDiaDeAtencion = (fecha) => DIAS_ATENCION.includes(new Date(`${fecha}T12:
 /** Franjas del día con su disponibilidad. No se ofrecen horarios ocupados ni pasados (HU-07, criterio 2). */
 export async function consultarDisponibilidad(fecha) {
   if (!esDiaDeAtencion(fecha)) return { fecha, cerrado: true, franjas: [] };
-  const [tecnicos, ocupacion, ahora] = await Promise.all([
-    repo.contarTecnicosActivos(), repo.ocupacionDelDia(fecha), repo.ahoraChile(),
-  ]);
+  const [tecnicos, ocupacion, ahora] = await Promise.all([repo.contarTecnicosActivos(), repo.ocupacionDelDia(fecha), repo.ahoraChile()]);
   const usadas = new Map(ocupacion.map((o) => [o.hora, o.n]));
   const franjas = HORAS_DISPONIBLES.map((hora) => ({
     hora,
@@ -55,7 +53,8 @@ export async function confirmarVisita(id, tecnicoId, usuarioId) {
     const visita = await repo.bloquearPorId(tx, id);
     if (!visita) throw noEncontrado('Visita no encontrada.');
     if (visita.estado !== 'solicitada') throw conflicto('La visita ya no está pendiente.');
-    if (!(await repo.tecnicoActivoExiste(tx, tecnicoId))) throw new ErrorApp(400, 'El técnico indicado no existe o está inactivo.', 'VALIDACION');
+    if (!(await repo.tecnicoActivoExiste(tx, tecnicoId)))
+      throw new ErrorApp(400, 'El técnico indicado no existe o está inactivo.', 'VALIDACION');
     try {
       await repo.confirmar(tx, id, tecnicoId);
     } catch (error) {
@@ -64,6 +63,40 @@ export async function confirmarVisita(id, tecnicoId, usuarioId) {
       throw error;
     }
     await registrarAuditoria({ usuarioId, accion: 'visita.confirmar', entidad: 'visita', entidadId: id, detalle: { tecnicoId } }, tx);
+    return repo.buscarPorId(tx, id);
+  });
+}
+
+/** El técnico asignado registra la visita como realizada, con una nota del trabajo. Solo desde la hora de inicio. */
+export async function realizarVisita(id, nota, usuario) {
+  return enTransaccion(async (tx) => {
+    const visita = await repo.bloquearPorId(tx, id);
+    if (!visita) throw noEncontrado('Visita no encontrada.');
+    if (visita.tecnicoId !== usuario.id) throw prohibido('Esta visita no está asignada a ti.');
+    if (visita.estado !== 'confirmada') throw conflicto('Solo se puede registrar como realizada una visita confirmada.');
+    if (!visita.comenzo) throw conflicto('La visita aún no comienza.');
+    await repo.marcarRealizada(tx, id, nota);
+    await registrarAuditoria({ usuarioId: usuario.id, accion: 'visita.realizar', entidad: 'visita', entidadId: id }, tx);
+    return repo.buscarPorId(tx, id);
+  });
+}
+
+/** El cliente cancela su propia visita antes de que comience; el administrador puede cancelar cualquier visita vigente. */
+export async function cancelarVisita(id, usuario) {
+  return enTransaccion(async (tx) => {
+    const visita = await repo.bloquearPorId(tx, id);
+    if (!visita) throw noEncontrado('Visita no encontrada.');
+    if (usuario.rol === 'cliente') {
+      const cliente = await repo.clienteDeUsuario(usuario.id);
+      if (!cliente || cliente.id !== visita.clienteId) throw noEncontrado('Visita no encontrada.');
+    }
+    if (!['solicitada', 'confirmada'].includes(visita.estado)) throw conflicto('La visita ya no se puede cancelar.');
+    if (usuario.rol === 'cliente' && visita.comenzo) throw conflicto('La visita ya comenzó y no se puede cancelar.');
+    await repo.cancelar(tx, id, usuario.id);
+    await registrarAuditoria(
+      { usuarioId: usuario.id, accion: 'visita.cancelar', entidad: 'visita', entidadId: id, detalle: { rol: usuario.rol } },
+      tx,
+    );
     return repo.buscarPorId(tx, id);
   });
 }

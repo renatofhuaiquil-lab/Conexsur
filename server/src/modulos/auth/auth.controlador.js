@@ -3,9 +3,9 @@ import { NOMBRE_COOKIE } from '../../middlewares/autenticar.js';
 import * as servicio from './auth.servicio.js';
 
 const opcionesCookie = {
-  httpOnly: true,          // no accesible desde JavaScript (mitiga XSS)
-  secure: esProduccion,    // solo HTTPS en producción
-  sameSite: 'strict',      // mitiga CSRF
+  httpOnly: true, // no accesible desde JavaScript (mitiga XSS)
+  secure: esProduccion, // solo HTTPS en producción
+  sameSite: 'strict', // mitiga CSRF
   path: '/',
 };
 

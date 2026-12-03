@@ -9,8 +9,13 @@ const esquema = z.object({
   JWT_SECRETO: z.string().min(32, 'JWT_SECRETO debe tener al menos 32 caracteres'),
   JWT_EXPIRA_HORAS: z.coerce.number().positive().default(8),
   ORIGEN_CLIENTE: z.string().url().default('http://localhost:5173'),
-  MP_ACCESS_TOKEN: z.string().optional(),
-  MP_WEBHOOK_SECRETO: z.string().optional(),
+  // Datos de la cuenta que recibe las transferencias (se muestran al cliente en el portal).
+  TRANSFERENCIA_BANCO: z.string().default('Banco de ejemplo'),
+  TRANSFERENCIA_TIPO_CUENTA: z.string().default('Cuenta corriente'),
+  TRANSFERENCIA_NUMERO: z.string().default('00000000'),
+  TRANSFERENCIA_TITULAR: z.string().default('CONEXSUR SpA'),
+  TRANSFERENCIA_RUT: z.string().default('00.000.000-0'),
+  TRANSFERENCIA_CORREO: z.string().default('pagos@conexsur.example'),
 });
 
 const resultado = esquema.safeParse(process.env);

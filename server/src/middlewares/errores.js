@@ -6,10 +6,12 @@ export function rutaNoEncontrada(_req, _res, next) {
   next(new ErrorApp(404, 'Ruta no encontrada.', 'NO_ENCONTRADO'));
 }
 
-// eslint-disable-next-line no-unused-vars
 export function manejarErrores(err, req, res, _next) {
   if (err instanceof ErrorApp) {
     return res.status(err.estado).json({ error: { codigo: err.codigo, mensaje: err.message, detalle: err.detalle } });
+  }
+  if (err?.type === 'entity.too.large') {
+    return res.status(413).json({ error: { codigo: 'ARCHIVO_GRANDE', mensaje: 'El archivo supera el tamaño máximo permitido (5 MB).' } });
   }
   if (err?.type === 'entity.parse.failed') {
     return res.status(400).json({ error: { codigo: 'JSON_INVALIDO', mensaje: 'El cuerpo de la solicitud no es JSON válido.' } });

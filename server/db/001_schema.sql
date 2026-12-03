@@ -31,7 +31,7 @@ $$ LANGUAGE plpgsql;
 CREATE TABLE usuarios (
   id                 UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   correo             CITEXT NOT NULL UNIQUE,
-  clave_hash         TEXT   NOT NULL,                 -- bcrypt/argon2, nunca texto plano
+  clave_hash         TEXT   NOT NULL,                 -- scrypt$<sal>$<hash> (hex), nunca texto plano
   rol                rol_usuario NOT NULL,
   nombre             TEXT   NOT NULL,
   activo             BOOLEAN NOT NULL DEFAULT TRUE,
@@ -120,7 +120,7 @@ CREATE INDEX idx_boletas_estado ON boletas (cliente_id, estado);
 CREATE TRIGGER trg_boletas_fecha BEFORE UPDATE ON boletas
   FOR EACH ROW EXECUTE FUNCTION fn_actualizar_fecha();
 
--- ---------- pagos (HU-14, HU-15) ----------
+-- ---------- pagos (HU-14, HU-15; reemplazado en la migración 003) ----------
 CREATE TABLE pagos (
   id                   UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   boleta_id            UUID NOT NULL REFERENCES boletas(id),
@@ -140,7 +140,7 @@ CREATE UNIQUE INDEX uq_pago_aprobado_por_boleta ON pagos (boleta_id) WHERE estad
 CREATE TRIGGER trg_pagos_fecha BEFORE UPDATE ON pagos
   FOR EACH ROW EXECUTE FUNCTION fn_actualizar_fecha();
 
--- ---------- notificaciones de Mercado Pago (HU-15, trazabilidad e idempotencia) ----------
+-- ---------- notificaciones de Mercado Pago (se retiró en la migración 003) ----------
 CREATE TABLE eventos_mercadopago (
   id            BIGSERIAL PRIMARY KEY,
   mp_pago_id    TEXT,
