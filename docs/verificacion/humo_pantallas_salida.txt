@@ -1,0 +1,28 @@
+PRUEBA DE HUMO DEL CLIENTE WEB | 2026-12-02 03:30 | http://localhost:5173
+OK     favicon: /favicon.svg responde 200 como imagen SVG - 200 image/svg+xml
+OK     administrador: inicio de sesión - http://localhost:5173/admin
+OK     administrador: /admin - URL final http://localhost:5173/admin; texto «Resumen» presente: True
+OK     administrador: /admin/clientes - URL final http://localhost:5173/admin/clientes; texto «Clientes» presente: True
+OK     administrador: /admin/calendario - URL final http://localhost:5173/admin/calendario; texto «Calendario» presente: True
+OK     administrador: /admin/pagos - URL final http://localhost:5173/admin/pagos; texto «Pagos» presente: True
+OK     administrador: ficha de cliente por enlace - http://localhost:5173/admin/clientes/8714c952-a272-4e75-aeff-5402ca0baa6f
+   respuestas de error observadas: ['401 http://localhost:5173/api/auth/me', '401 http://localhost:5173/api/auth/me']
+OK     administrador: sin errores de consola de la aplicación
+OK     administrador: sin respuestas HTTP de error inesperadas
+OK     tecnico: inicio de sesión - http://localhost:5173/tecnico
+OK     tecnico: /tecnico - URL final http://localhost:5173/tecnico; texto «Mi agenda» presente: True
+   respuestas de error observadas: ['401 http://localhost:5173/api/auth/me', '401 http://localhost:5173/api/auth/me']
+OK     tecnico: sin errores de consola de la aplicación
+OK     tecnico: sin respuestas HTTP de error inesperadas
+OK     cliente: inicio de sesión - http://localhost:5173/portal
+OK     cliente: /portal - URL final http://localhost:5173/portal; texto «Fibra» presente: True
+OK     cliente: /portal/visitas - URL final http://localhost:5173/portal/visitas; texto «Visitas» presente: True
+OK     cliente: /portal/visitas/nueva - URL final http://localhost:5173/portal/visitas/nueva; texto «Agendar» presente: True
+OK     cliente: /portal/pagos - URL final http://localhost:5173/portal/pagos; texto «Pagos» presente: True
+OK     cliente: /admin lo redirige al portal - http://localhost:5173/portal
+   respuestas de error observadas: ['401 http://localhost:5173/api/auth/me', '401 http://localhost:5173/api/auth/me']
+OK     cliente: sin errores de consola de la aplicación
+OK     cliente: sin respuestas HTTP de error inesperadas
+OK     sin sesión: /admin lleva a /login - http://localhost:5173/login
+
+22 de 22 comprobaciones correctas

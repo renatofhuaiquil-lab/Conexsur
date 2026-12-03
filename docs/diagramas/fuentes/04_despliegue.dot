@@ -1,27 +1,25 @@
+// Diagrama de despliegue de CONEXSUR (configuración con Docker Compose; HTTPS por superposición).
 digraph G {
-  rankdir=TB; fontname="DejaVu Sans"; nodesep=0.5; ranksep=0.7; dpi=170; compound=true;
+  rankdir=TB; fontname="DejaVu Sans"; nodesep=0.5; ranksep=0.75; dpi=170; compound=true;
   node [fontname="DejaVu Sans", fontsize=10.5, shape=box, style="filled", fillcolor="#FFFFFF", color="#44546A"];
   edge [fontname="DejaVu Sans", fontsize=9, color="#44546A"];
   labelloc=t; label="Diagrama de despliegue — CONEXSUR"; fontsize=15;
 
   subgraph cluster_disp {
     label="«dispositivo» Equipo del usuario"; style="filled,rounded"; fillcolor="#F2F2F2"; color="#7F7F7F";
-    nav [label="Navegador web / PWA instalada\n(Chrome, Safari)\nReact + Tailwind"];
+    nav [label="Navegador web (Chrome, Safari)\nReact + Tailwind CSS\nadministrador · técnico · cliente"];
   }
   subgraph cluster_srv {
-    label="«servidor» Servidor de aplicación (VPS o plataforma PaaS) — Docker Compose"; style="filled,rounded"; fillcolor="#EAF3FB"; color="#1C6FB0";
-    proxy [label="«contenedor» proxy\nNginx\nTLS (HTTPS) · archivos estáticos del cliente", fillcolor="#DCEBF7"];
-    api [label="«contenedor» api\nNode.js 22 + Express\npuerto interno 3000", fillcolor="#E2EFDA"];
-    db [label="«contenedor» db\nPostgreSQL 16\nvolumen persistente + respaldo diario", shape=cylinder, fillcolor="#DCEBF7"];
-    proxy -> api [label="HTTP interno\n/api/*"];
-    api -> db [label="TCP 5432\nred interna"];
+    label="«servidor» Servidor de aplicación — Docker Compose (docker-compose.yml + docker-compose.https.yml)"; style="filled,rounded"; fillcolor="#EAF3FB"; color="#1C6FB0";
+    web [label="«contenedor» web\nNginx · archivos estáticos del cliente\nTLS 1.2 y 1.3 · redirección 80→443 · HSTS\nlímite de carga 6 MB · proxy de /api", fillcolor="#DCEBF7"];
+    api [label="«contenedor» api\nNode.js 22 + Express 5\npuerto interno 3000 · usuario sin privilegios\naplica las migraciones al iniciar", fillcolor="#E2EFDA"];
+    db  [label="«contenedor» db\nPostgreSQL 16\nvolumen datos_pg · sin puerto expuesto", shape=cylinder, fillcolor="#DCEBF7"];
+    resp[label="«contenedor» respaldo\nrespaldo diario con pg_dump\nretención de 7 archivos\nvolumen respaldos", fillcolor="#FBE5D6", color="#C55A11"];
+    certs[label="«artefacto» certs/\nfullchain.pem · privkey.pem", shape=note, fillcolor="#FFF2CC", color="#BF9000"];
+    web -> api [label="HTTP interno\n/api/*"];
+    api -> db  [label="TCP 5432\nred interna"];
+    resp -> db [label="pg_dump\nred interna"];
+    certs -> web [style=dashed, arrowhead=open, label="montado\nsolo lectura"];
   }
-  subgraph cluster_ext {
-    label="«servicio externo»"; style="filled,rounded"; fillcolor="#FFF8E1"; color="#BF9000";
-    mp [label="Mercado Pago\nCheckout Pro + API de pagos", fillcolor="#FFF2CC", color="#BF9000"];
-  }
-  nav -> proxy [label="HTTPS 443"];
-  api -> mp [label="HTTPS\ncrear preferencia / consultar pago"];
-  nav -> mp [label="redirección al pago\n(Checkout Pro)", style=dashed, constraint=false];
-  mp -> proxy [label="webhook HTTPS\n/api/pagos/webhook", style=dashed, constraint=false];
+  nav -> web [label="HTTPS 443\n(HTTP 80 redirige)"];
 }

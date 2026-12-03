@@ -1,0 +1,29 @@
+{
+ "theme": "base",
+ "themeVariables": {
+  "fontFamily": "DejaVu Sans, Arial, sans-serif",
+  "primaryColor": "#DCEBF7",
+  "primaryBorderColor": "#1C6FB0",
+  "primaryTextColor": "#0B2942",
+  "lineColor": "#44546A",
+  "noteBkgColor": "#FFF2CC",
+  "noteBorderColor": "#BF9000",
+  "actorBkg": "#DCEBF7",
+  "actorBorder": "#1C6FB0",
+  "signalColor": "#44546A",
+  "signalTextColor": "#1E293B"
+ },
+ "sequence": {
+  "mirrorActors": false,
+  "messageAlign": "left",
+  "wrap": true,
+  "width": 210,
+  "actorMargin": 50,
+  "noteMargin": 24,
+  "messageMargin": 38,
+  "boxMargin": 14,
+  "diagramMarginY": 16,
+  "actorFontSize": 15,
+  "height": 96
+ }
+}

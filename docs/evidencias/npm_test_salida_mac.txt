@@ -1,0 +1,81 @@
+Ini@MacBook-Pro-de-Paula-4 Conexsur % cd server
+npm test
+
+> conexsur-servidor@0.1.0 test
+> node --test --test-concurrency=1 --env-file=.env.test tests/*.test.js
+
+Migración aplicada: 003_pagos_manuales.sql
+✔ login correcto entrega cookie httpOnly y /me devuelve el usuario (638.173128ms)
+✔ login incorrecto no revela si el correo existe (130.612752ms)
+✔ datos inválidos devuelven 400 con detalle (7.173005ms)
+✔ rutas protegidas exigen sesión y respetan el rol (59.613297ms)
+✔ logout elimina la sesión (116.432731ms)
+✔ 5 intentos fallidos bloquean la cuenta temporalmente (304.484602ms)
+✔ un Origin ajeno es rechazado en métodos que modifican datos (3.818586ms)
+✔ HU-03: registra un cliente y normaliza el RUT (288.036951ms)
+✔ HU-03: rechaza RUT con dígito verificador incorrecto (6.004411ms)
+✔ HU-03: rechaza RUT duplicado con 409 (15.2347ms)
+✔ HU-04: ficha del cliente y cambio de estado con registro de quién y cuándo (59.08518ms)
+✔ HU-04: identificador inválido o inexistente (14.857124ms)
+✔ Una inyección SQL en el RUT no pasa la validación (6.80881ms)
+✔ GET /planes exige sesión y lista los planes activos (9.298178ms)
+✔ RNF-11: metadatos y desplazamiento de la paginación (521.517751ms)
+✔ RNF-11: el listado de clientes se entrega por páginas de 20 (25.848065ms)
+✔ RNF-11: el tamaño de página se puede ajustar hasta 100 (10.402832ms)
+✔ RNF-11: rechaza parámetros de página inválidos con 400 (22.459823ms)
+✔ RNF-11: el listado de pagos también entrega metadatos de paginación (13.686534ms)
+✔ Boletas: se generan una por cliente activo con plan, con vencimiento el día 10 (875.972467ms)
+✔ Boletas: generar el mismo periodo dos veces no duplica (18.269986ms)
+✔ Boletas: no se generan más allá del mes siguiente y solo el administrador puede hacerlo (23.538554ms)
+✔ Portal: la boleta muestra su código para la glosa y el estado del pago (11.437494ms)
+✔ Instrucciones: solo el cliente ve los datos de la cuenta (5.799454ms)
+✔ Comprobante: acepta JPG, PNG y PDF, y rechaza otros tipos o contenido que no corresponde (36.095707ms)
+✔ Comprobante: más de 5 MB se rechaza con 413 (30.161141ms)
+✔ Comprobante: exige sesión (3.456745ms)
+✔ Transferencia: el monto debe ser exacto (27.109824ms)
+✔ Transferencia: no se puede pagar la boleta de otro cliente (16.614903ms)
+✔ Transferencia: la fecha no puede ser futura ni muy antigua (34.012436ms)
+✔ Transferencia: queda en revisión, la boleta sigue pendiente y el cliente ve el estado (36.691299ms)
+✔ Transferencia: el mismo número de operación, el mismo comprobante o la misma boleta no se reutilizan (66.743914ms)
+✔ Transferencia: un comprobante subido por otra persona no se puede usar (12.07935ms)
+✔ Transferencia: una sola transferencia puede pagar varias boletas (24.479356ms)
+✔ Revisión: solo el administrador lista y resuelve pagos (21.776385ms)
+✔ Revisión: aprobar marca las boletas como pagadas y queda registrado quién lo hizo (52.864576ms)
+✔ Revisión: rechazar exige motivo, deja la boleta por cobrar y permite reintentar hasta 3 veces (125.973201ms)
+✔ Revisión: una transferencia por dos boletas, aprobada, deja ambas pagadas (16.947093ms)
+✔ Efectivo: lo registra el administrador o un técnico; el cliente no puede (5.833648ms)
+✔ Efectivo recibido por un técnico queda por rendir hasta que el administrador lo confirma (35.562965ms)
+✔ Efectivo recibido por el administrador queda aprobado de inmediato (19.573627ms)
+✔ Efectivo: el folio del recibo no se repite y el monto debe ser exacto (23.805537ms)
+✔ Boletas por cliente: administrador y técnico pueden consultarlas para registrar un cobro (9.048626ms)
+✔ Anular: un pago aprobado se anula con motivo y la boleta vuelve a quedar por cobrar (43.543453ms)
+✔ Fraude: se marca con motivo, se corta el servicio y se recomienda enviar un técnico (47.898663ms)
+✔ Fraude: no aplica a pagos en efectivo (15.383198ms)
+✔ Aprobar el pago de un cliente cortado sin deuda sugiere reactivar el servicio (32.19164ms)
+✔ Comprobante: lo ve el administrador y el cliente dueño, nadie más (36.632066ms)
+✔ Resumen: el administrador ve cuántos pagos faltan por validar (8.46776ms)
+✔ BD: las transiciones de estado inválidas se rechazan (9.993265ms)
+✔ BD: rechazar, anular o marcar fraude sin motivo falla (30.083435ms)
+✔ BD: una boleta no puede tener dos pagos vigentes (24.500049ms)
+✔ BD: una transferencia sin comprobante o un efectivo sin folio no se pueden guardar (38.179819ms)
+✔ RUT: dígito verificador válido e inválido (1.376613ms)
+✔ Claves: hash distinto cada vez y verificación correcta (182.573942ms)
+✔ HU-07: el cliente ve franjas disponibles y solicita una visita (queda Pendiente con código) (591.466529ms)
+✔ HU-07: no permite dos visitas del mismo cliente en el mismo horario (9.084008ms)
+✔ HU-07: un horario sin técnicos libres deja de ofrecerse y no se puede reservar (255.179172ms)
+✔ HU-07: rechaza horarios pasados, domingos y datos inválidos (28.638711ms)
+✔ Solo el cliente solicita; solo el administrador confirma (6.488376ms)
+✔ HU-09: el administrador ve pendientes y confirma con un técnico (estado Confirmada) (30.639025ms)
+✔ HU-09: impide asignar un técnico con otra visita confirmada en ese horario (21.924523ms)
+✔ HU-08: calendario del administrador (todo) y del técnico (solo lo suyo) (14.505797ms)
+✔ GET /tecnicos lista técnicos activos solo al administrador (9.38616ms)
+✔ HU-12 y HU-13: portal con plan, estado, boleta con alerta y próxima visita (23.749944ms)
+✔ Resumen del administrador (12.186427ms)
+ℹ tests 66
+ℹ suites 0
+ℹ pass 66
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8385.810776

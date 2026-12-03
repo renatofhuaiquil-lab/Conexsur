@@ -1,0 +1,20 @@
+1. Respaldando la base de origen
+Respaldo creado: /tmp/tmp.azKcuNuCOj/conexsur_20261118_211849.sql.gz
+2. Creando una base vacía para la restauración
+NOTICE:  database "conexsur_restauracion" does not exist, skipping
+3. Restaurando el respaldo
+Restauración completada en la base indicada.
+4. Comparando filas por tabla (origen y restauración)
+auditoria	25
+boletas	39
+clientes	9
+comprobantes	2
+migraciones	3
+pago_boletas	3
+pagos	3
+planes	3
+usuarios	4
+visitas	12
+RESULTADO: restauración correcta, 10 tablas con las mismas filas.
+
+Prueba de retención (10 respaldos antiguos + 1 nuevo, RETENCION=7): quedan 7 archivos, los más recientes.

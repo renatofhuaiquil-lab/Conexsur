@@ -1,0 +1,29 @@
+// Máquina de estados de un pago (la hace cumplir el disparador fn_validar_transicion_pago en PostgreSQL).
+digraph G {
+  rankdir=LR; fontname="DejaVu Sans"; nodesep=0.55; ranksep=1.15; dpi=170;
+  node [fontname="DejaVu Sans", fontsize=11, shape=box, style="filled,rounded", fillcolor="#FFFFFF", color="#44546A", width=1.5, height=0.55];
+  edge [fontname="DejaVu Sans", fontsize=9.5, color="#44546A"];
+  labelloc=t; label="Estados de un pago y transiciones permitidas — CONEXSUR"; fontsize=15;
+
+  inicio_t [shape=circle, label="", width=0.2, height=0.2, fillcolor="#44546A"];
+  inicio_e [shape=circle, label="", width=0.2, height=0.2, fillcolor="#44546A"];
+  inicio_a [shape=circle, label="", width=0.2, height=0.2, fillcolor="#44546A"];
+  en_revision [label="en_revision\n(transferencia)", fillcolor="#FFF2CC", color="#BF9000"];
+  por_rendir  [label="por_rendir\n(efectivo del técnico)", fillcolor="#FFF2CC", color="#BF9000"];
+  aprobado    [label="aprobado", fillcolor="#E2EFDA", color="#548235"];
+  rechazado   [label="rechazado\n(final)", fillcolor="#F8D7DA", color="#C0392B"];
+  anulado     [label="anulado\n(final)", fillcolor="#EDEDED", color="#7F7F7F"];
+  fraude      [label="fraude\n(final)", fillcolor="#F8D7DA", color="#C0392B"];
+
+  inicio_t -> en_revision [label="el cliente reporta\nla transferencia"];
+  inicio_e -> por_rendir [label="el técnico registra\nel efectivo"];
+  inicio_a -> aprobado [label="el administrador\nregistra el efectivo"];
+  {rank=same; inicio_a; aprobado}
+  en_revision -> aprobado [label="aprobar\n(compara con la cartola)"];
+  en_revision -> rechazado [label="rechazar con motivo"];
+  en_revision -> fraude [label="fraude con motivo\n(corta el servicio)"];
+  por_rendir -> aprobado [label="confirmar\nrendición"];
+  por_rendir -> rechazado [label="rechazar con motivo"];
+  aprobado -> anulado [label="anular con motivo\n(la boleta vuelve a cobrarse)"];
+  aprobado -> fraude [label="fraude con motivo\n(solo transferencia)"];
+}

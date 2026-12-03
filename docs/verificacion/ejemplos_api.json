@@ -1,0 +1,2774 @@
+{
+ "salud": {
+  "metodo": "GET",
+  "ruta": "/salud",
+  "rol": "Público",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "estado": "ok"
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "login_error": {
+  "metodo": "POST",
+  "ruta": "/auth/login",
+  "rol": "Público",
+  "peticion": {
+   "correo": "admin@conexsur.cl",
+   "clave": "incorrecta"
+  },
+  "estado": 401,
+  "respuesta": {
+   "error": {
+    "codigo": "NO_AUTENTICADO",
+    "mensaje": "Correo o clave incorrectos."
+   }
+  },
+  "cabeceras": {
+   "RateLimit-Limit": "30",
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "login": {
+  "metodo": "POST",
+  "ruta": "/auth/login",
+  "rol": "Administrador",
+  "peticion": {
+   "correo": "admin@conexsur.cl",
+   "clave": "Demo1234!"
+  },
+  "estado": 200,
+  "respuesta": {
+   "usuario": {
+    "id": "3d4c7316-8369-47ee-9828-56ba63f0bad5",
+    "nombre": "Andrea Contreras",
+    "correo": "admin@conexsur.cl",
+    "rol": "administrador"
+   }
+  },
+  "cabeceras": {
+   "RateLimit-Limit": "30",
+   "Set-Cookie": "sesion=<JWT>; Max-Age=28800; Path=/; Expires=Wed, 02 Dec 2026 21:37:04 GMT; HttpOnly; SameSite=Strict",
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "me": {
+  "metodo": "GET",
+  "ruta": "/auth/me",
+  "rol": "Administrador",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "usuario": {
+    "id": "3d4c7316-8369-47ee-9828-56ba63f0bad5",
+    "correo": "admin@conexsur.cl",
+    "rol": "administrador",
+    "nombre": "Andrea Contreras",
+    "activo": true
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "planes": {
+  "metodo": "GET",
+  "ruta": "/planes",
+  "rol": "Administrador",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "planes": [
+    {
+     "id": "fc3d6d23-58cd-4a35-8242-a3a0e33f7493",
+     "nombre": "Fibra 300",
+     "velocidadMbps": 300,
+     "precioClp": 15990
+    },
+    {
+     "id": "c52c80b5-a3e5-4606-84e7-fbd5974cd522",
+     "nombre": "Fibra 600",
+     "velocidadMbps": 600,
+     "precioClp": 19990
+    },
+    {
+     "id": "a6651dc9-edfe-43c2-ad3b-98d638ffab19",
+     "nombre": "Fibra 940",
+     "velocidadMbps": 940,
+     "precioClp": 24990
+    }
+   ]
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "clientes_lista": {
+  "metodo": "GET",
+  "ruta": "/clientes?pagina=1&porPagina=2",
+  "rol": "Administrador",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "clientes": [
+    {
+     "id": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+     "rut": "12456789-0",
+     "nombre": "Camila Rojas",
+     "comuna": "Puerto Montt",
+     "estadoServicio": "activo",
+     "plan": "Fibra 600"
+    },
+    {
+     "id": "9be5bf7c-cc8f-4fd1-9724-5ce5a7252a0b",
+     "rut": "13567890-2",
+     "nombre": "Carolina Muñoz",
+     "comuna": "Castro",
+     "estadoServicio": "activo",
+     "plan": "Fibra 300"
+    }
+   ],
+   "paginacion": {
+    "pagina": 1,
+    "porPagina": 2,
+    "total": 8,
+    "paginas": 4
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "clientes_crear": {
+  "metodo": "POST",
+  "ruta": "/clientes",
+  "rol": "Administrador",
+  "peticion": {
+   "rut": "20111222-2",
+   "nombre": "Marta Soto Pino",
+   "telefono": "+56 9 5555 1234",
+   "correo": "marta@correo.cl",
+   "direccion": "Av. Costanera 100",
+   "comuna": "Puerto Varas",
+   "planId": "fc3d6d23-58cd-4a35-8242-a3a0e33f7493"
+  },
+  "estado": 201,
+  "respuesta": {
+   "cliente": {
+    "id": "697b39ea-2512-4f00-86c4-5bf122b432a6",
+    "rut": "20111222-2",
+    "nombre": "Marta Soto Pino",
+    "comuna": "Puerto Varas",
+    "estadoServicio": "activo"
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "clientes_crear_duplicado": {
+  "metodo": "POST",
+  "ruta": "/clientes",
+  "rol": "Administrador",
+  "peticion": {
+   "rut": "20111222-2",
+   "nombre": "Marta Soto Pino",
+   "direccion": "Av. Costanera 100",
+   "comuna": "Puerto Varas"
+  },
+  "estado": 409,
+  "respuesta": {
+   "error": {
+    "codigo": "CONFLICTO",
+    "mensaje": "Ya existe un cliente con ese RUT."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "clientes_crear_invalido": {
+  "metodo": "POST",
+  "ruta": "/clientes",
+  "rol": "Administrador",
+  "peticion": {
+   "rut": "11.111.111-2",
+   "nombre": "X",
+   "direccion": "Av",
+   "comuna": "P"
+  },
+  "estado": 400,
+  "respuesta": {
+   "error": {
+    "codigo": "VALIDACION",
+    "mensaje": "Datos inválidos.",
+    "detalle": [
+     {
+      "campo": "rut",
+      "mensaje": "RUT inválido."
+     },
+     {
+      "campo": "nombre",
+      "mensaje": "Too small: expected string to have >=2 characters"
+     },
+     {
+      "campo": "direccion",
+      "mensaje": "Too small: expected string to have >=3 characters"
+     },
+     {
+      "campo": "comuna",
+      "mensaje": "Too small: expected string to have >=2 characters"
+     }
+    ]
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "clientes_ficha": {
+  "metodo": "GET",
+  "ruta": "/clientes/697b39ea-2512-4f00-86c4-5bf122b432a6",
+  "rol": "Administrador",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "cliente": {
+    "id": "697b39ea-2512-4f00-86c4-5bf122b432a6",
+    "rut": "20111222-2",
+    "nombre": "Marta Soto Pino",
+    "telefono": "+56 9 5555 1234",
+    "correo": "marta@correo.cl",
+    "direccion": "Av. Costanera 100",
+    "comuna": "Puerto Varas",
+    "estadoServicio": "activo",
+    "estadoCambiadoEn": null,
+    "estadoCambiadoPor": null,
+    "planNombre": "Fibra 300",
+    "planVelocidadMbps": 300,
+    "planPrecioClp": 15990,
+    "visitas": [],
+    "pagos": []
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "clientes_estado": {
+  "metodo": "PATCH",
+  "ruta": "/clientes/697b39ea-2512-4f00-86c4-5bf122b432a6/estado",
+  "rol": "Administrador",
+  "peticion": {
+   "estado": "cortado"
+  },
+  "estado": 200,
+  "respuesta": {
+   "cliente": {
+    "id": "697b39ea-2512-4f00-86c4-5bf122b432a6",
+    "estadoServicio": "cortado",
+    "estadoCambiadoEn": "2026-12-02T13:37:04.296Z"
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "tecnicos": {
+  "metodo": "GET",
+  "ruta": "/tecnicos",
+  "rol": "Administrador",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "tecnicos": [
+    {
+     "id": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+     "nombre": "Marcelo Díaz"
+    },
+    {
+     "id": "1f472b18-dd47-4e51-acba-c5d68ba0afeb",
+     "nombre": "Sofía Vargas"
+    }
+   ]
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "visitas_disp": {
+  "metodo": "GET",
+  "ruta": "/visitas/disponibilidad?fecha=2026-12-03",
+  "rol": "Cliente",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "fecha": "2026-12-03",
+   "cerrado": false,
+   "franjas": [
+    {
+     "hora": "09:00",
+     "disponible": true
+    },
+    {
+     "hora": "10:00",
+     "disponible": true
+    },
+    {
+     "hora": "11:00",
+     "disponible": true
+    },
+    {
+     "hora": "12:00",
+     "disponible": true
+    },
+    {
+     "hora": "14:00",
+     "disponible": true
+    },
+    {
+     "hora": "15:00",
+     "disponible": true
+    },
+    {
+     "hora": "16:00",
+     "disponible": true
+    },
+    {
+     "hora": "17:00",
+     "disponible": true
+    }
+   ]
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "visitas_solicitar": {
+  "metodo": "POST",
+  "ruta": "/visitas",
+  "rol": "Cliente",
+  "peticion": {
+   "tipo": "soporte",
+   "motivo": "Internet lento por las tardes",
+   "fecha": "2026-12-03",
+   "hora": "10:00"
+  },
+  "estado": 201,
+  "respuesta": {
+   "visita": {
+    "id": "9e461600-872c-4d82-806c-e6ae6002839d",
+    "codigo": "VT-00014",
+    "tipo": "soporte",
+    "motivo": "Internet lento por las tardes",
+    "estado": "solicitada",
+    "fecha": "2026-12-03",
+    "horaInicio": "10:00",
+    "horaFin": "11:00",
+    "notaTecnico": null,
+    "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+    "clienteNombre": "Camila Rojas",
+    "direccion": "Av. Angelmó 1520",
+    "comuna": "Puerto Montt",
+    "tecnicoId": null,
+    "tecnicoNombre": null
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "visitas_solicitar_ocupada": {
+  "metodo": "POST",
+  "ruta": "/visitas",
+  "rol": "Cliente",
+  "peticion": {
+   "tipo": "soporte",
+   "motivo": "Segundo intento misma hora",
+   "fecha": "2026-12-03",
+   "hora": "10:00"
+  },
+  "estado": 409,
+  "respuesta": {
+   "error": {
+    "codigo": "CONFLICTO",
+    "mensaje": "Ya tienes una visita en ese horario."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "visitas_mias": {
+  "metodo": "GET",
+  "ruta": "/visitas/mias",
+  "rol": "Cliente",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "visitas": [
+    {
+     "id": "9e461600-872c-4d82-806c-e6ae6002839d",
+     "codigo": "VT-00014",
+     "tipo": "soporte",
+     "motivo": "Internet lento por las tardes",
+     "estado": "solicitada",
+     "fecha": "2026-12-03",
+     "horaInicio": "10:00",
+     "horaFin": "11:00",
+     "notaTecnico": null,
+     "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+     "clienteNombre": "Camila Rojas",
+     "direccion": "Av. Angelmó 1520",
+     "comuna": "Puerto Montt",
+     "tecnicoId": null,
+     "tecnicoNombre": null
+    },
+    {
+     "id": "c3b89f3c-ff01-4d2a-b19d-7801f8a68527",
+     "codigo": "VT-00013",
+     "tipo": "soporte",
+     "motivo": "Sin señal en el segundo piso",
+     "estado": "confirmada",
+     "fecha": "2026-12-02",
+     "horaInicio": "07:00",
+     "horaFin": "08:00",
+     "notaTecnico": null,
+     "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+     "clienteNombre": "Camila Rojas",
+     "direccion": "Av. Angelmó 1520",
+     "comuna": "Puerto Montt",
+     "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+     "tecnicoNombre": "Marcelo Díaz"
+    }
+   ]
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "visitas_semana": {
+  "metodo": "GET",
+  "ruta": "/visitas?desde=2026-11-30&hasta=2026-12-05",
+  "rol": "Administrador",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "visitas": [
+    {
+     "id": "fe89fed5-eb1c-4648-b2b5-416cd39b91b4",
+     "codigo": "VT-00001",
+     "tipo": "instalacion",
+     "motivo": "Instalación de fibra óptica",
+     "estado": "realizada",
+     "fecha": "2026-11-30",
+     "horaInicio": "09:00",
+     "horaFin": "10:00",
+     "notaTecnico": null,
+     "clienteId": "cc4c975f-cfd8-45c3-8253-694402d57bd0",
+     "clienteNombre": "Jorge Alarcón Mella",
+     "direccion": "Los Notros 342",
+     "comuna": "Osorno",
+     "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+     "tecnicoNombre": "Marcelo Díaz"
+    },
+    {
+     "id": "84e6de7a-fe48-4294-b770-b56bf3334e9f",
+     "codigo": "VT-00002",
+     "tipo": "soporte",
+     "motivo": "Sin señal o internet lento",
+     "estado": "realizada",
+     "fecha": "2026-11-30",
+     "horaInicio": "11:00",
+     "horaFin": "12:00",
+     "notaTecnico": null,
+     "clienteId": "ed304a45-1656-407e-a476-42d43cbfae5c",
+     "clienteNombre": "Patricia Navarro",
+     "direccion": "Pedro de Valdivia 88",
+     "comuna": "Valdivia",
+     "tecnicoId": "1f472b18-dd47-4e51-acba-c5d68ba0afeb",
+     "tecnicoNombre": "Sofía Vargas"
+    },
+    {
+     "id": "02f97c34-a8d2-4337-a92b-a9346649d710",
+     "codigo": "VT-00003",
+     "tipo": "soporte",
+     "motivo": "Sin señal o internet lento",
+     "estado": "realizada",
+     "fecha": "2026-12-01",
+     "horaInicio": "10:00",
+     "horaFin": "11:00",
+     "notaTecnico": null,
+     "clienteId": "802568a4-3c0c-4da4-9457-bb06ecb55625",
+     "clienteNombre": "Felipe Ibarra Soto",
+     "direccion": "Av. Costanera 2210",
+     "comuna": "Puerto Varas",
+     "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+     "tecnicoNombre": "Marcelo Díaz"
+    },
+    {
+     "id": "887c8549-6625-47f0-8195-70e98789f1c8",
+     "codigo": "VT-00004",
+     "tipo": "instalacion",
+     "motivo": "Instalación de fibra óptica",
+     "estado": "realizada",
+     "fecha": "2026-12-01",
+     "horaInicio": "15:00",
+     "horaFin": "16:00",
+     "notaTecnico": null,
+     "clienteId": "9be5bf7c-cc8f-4fd1-9724-5ce5a7252a0b",
+     "clienteNombre": "Carolina Muñoz",
+     "direccion": "Calle Ramírez 415",
+     "comuna": "Castro",
+     "tecnicoId": "1f472b18-dd47-4e51-acba-c5d68ba0afeb",
+     "tecnicoNombre": "Sofía Vargas"
+    },
+    {
+     "id": "c3b89f3c-ff01-4d2a-b19d-7801f8a68527",
+     "codigo": "VT-00013",
+     "tipo": "soporte",
+     "motivo": "Sin señal en el segundo piso",
+     "estado": "confirmada",
+     "fecha": "2026-12-02",
+     "horaInicio": "07:00",
+     "horaFin": "08:00",
+     "notaTecnico": null,
+     "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+     "clienteNombre": "Camila Rojas",
+     "direccion": "Av. Angelmó 1520",
+     "comuna": "Puerto Montt",
+     "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+     "tecnicoNombre": "Marcelo Díaz"
+    },
+    {
+     "id": "0fb4a7a3-083a-44fe-baeb-4735c44521c5",
+     "codigo": "VT-00005",
+     "tipo": "mantencion",
+     "motivo": "Mantención preventiva del equipo",
+     "estado": "realizada",
+     "fecha": "2026-12-02",
+     "horaInicio": "09:00",
+     "horaFin": "10:00",
+     "notaTecnico": null,
+     "clienteId": "b58ae8a4-15f7-42fe-a2fa-3e61cb3bf48c",
+     "clienteNombre": "Hernán Gallardo",
+     "direccion": "Pasaje Los Lingues 12",
+     "comuna": "Puerto Montt",
+     "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+     "tecnicoNombre": "Marcelo Díaz"
+    },
+    {
+     "id": "4ee5f16c-ea75-4684-aa93-8d77267e641e",
+     "codigo": "VT-00006",
+     "tipo": "soporte",
+     "motivo": "Sin señal o internet lento",
+     "estado": "solicitada",
+     "fecha": "2026-12-02",
+     "horaInicio": "12:00",
+     "horaFin": "13:00",
+     "notaTecnico": null,
+     "clienteId": "78127b0d-15d5-42cb-8933-07b2f035439e",
+     "clienteNombre": "Daniela Fuentes Paz",
+     "direccion": "Av. Alemania 1900",
+     "comuna": "Temuco",
+     "tecnicoId": null,
+     "tecnicoNombre": null
+    },
+    {
+     "id": "bafc6eb0-25f9-4c71-8900-e2422a6ca883",
+     "codigo": "VT-00011",
+     "tipo": "soporte",
+     "motivo": "Sin señal o internet lento",
+     "estado": "confirmada",
+     "fecha": "2026-12-03",
+     "horaInicio": "08:00",
+     "horaFin": "09:00",
+     "notaTecnico": null,
+     "clienteId": "9be5bf7c-cc8f-4fd1-9724-5ce5a7252a0b",
+     "clienteNombre": "Carolina Muñoz",
+     "direccion": "Calle Ramírez 415",
+     "comuna": "Castro",
+     "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+     "tecnicoNombre": "Marcelo Díaz"
+    },
+    {
+     "id": "9e461600-872c-4d82-806c-e6ae6002839d",
+     "codigo": "VT-00014",
+     "tipo": "soporte",
+     "motivo": "Internet lento por las tardes",
+     "estado": "solicitada",
+     "fecha": "2026-12-03",
+     "horaInicio": "10:00",
+     "horaFin": "11:00",
+     "notaTecnico": null,
+     "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+     "clienteNombre": "Camila Rojas",
+     "direccion": "Av. Angelmó 1520",
+     "comuna": "Puerto Montt",
+     "tecnicoId": null,
+     "tecnicoNombre": null
+    },
+    {
+     "id": "ba0b3b83-fa15-47e9-914d-3706b89d926c",
+     "codigo": "VT-00007",
+     "tipo": "soporte",
+     "motivo": "Sin señal o internet lento",
+     "estado": "solicitada",
+     "fecha": "2026-12-03",
+     "horaInicio": "10:00",
+     "horaFin": "11:00",
+     "notaTecnico": null,
+     "clienteId": "1c03d716-5af2-47b5-9ee3-8181bd9b54b2",
+     "clienteNombre": "Rodrigo Silva Oyarzún",
+     "direccion": "Bulnes 770",
+     "comuna": "Osorno",
+     "tecnicoId": null,
+     "tecnicoNombre": null
+    },
+    {
+     "id": "fc80346d-ee55-402f-bdfa-b21117ac4cf3",
+     "codigo": "VT-00008",
+     "tipo": "instalacion",
+     "motivo": "Instalación de fibra óptica",
+     "estado": "confirmada",
+     "fecha": "2026-12-03",
+     "horaInicio": "16:00",
+     "horaFin": "17:00",
+     "notaTecnico": null,
+     "clienteId": "802568a4-3c0c-4da4-9457-bb06ecb55625",
+     "clienteNombre": "Felipe Ibarra Soto",
+     "direccion": "Av. Costanera 2210",
+     "comuna": "Puerto Varas",
+     "tecnicoId": "1f472b18-dd47-4e51-acba-c5d68ba0afeb",
+     "tecnicoNombre": "Sofía Vargas"
+    },
+    {
+     "id": "58c0f393-08a1-4bed-b8b4-bf984211a086",
+     "codigo": "VT-00009",
+     "tipo": "mantencion",
+     "motivo": "Mantención preventiva del equipo",
+     "estado": "solicitada",
+     "fecha": "2026-12-04",
+     "horaInicio": "11:00",
+     "horaFin": "12:00",
+     "notaTecnico": null,
+     "clienteId": "ed304a45-1656-407e-a476-42d43cbfae5c",
+     "clienteNombre": "Patricia Navarro",
+     "direccion": "Pedro de Valdivia 88",
+     "comuna": "Valdivia",
+     "tecnicoId": null,
+     "tecnicoNombre": null
+    },
+    {
+     "id": "68a9bb2c-9099-4f23-a587-d9c584b534da",
+     "codigo": "VT-00010",
+     "tipo": "soporte",
+     "motivo": "Sin señal o internet lento",
+     "estado": "confirmada",
+     "fecha": "2026-12-04",
+     "horaInicio": "14:00",
+     "horaFin": "15:00",
+     "notaTecnico": null,
+     "clienteId": "cc4c975f-cfd8-45c3-8253-694402d57bd0",
+     "clienteNombre": "Jorge Alarcón Mella",
+     "direccion": "Los Notros 342",
+     "comuna": "Osorno",
+     "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+     "tecnicoNombre": "Marcelo Díaz"
+    },
+    {
+     "id": "5dda8292-6934-424f-80da-0984915d34f0",
+     "codigo": "VT-00012",
+     "tipo": "instalacion",
+     "motivo": "Instalación de fibra óptica",
+     "estado": "confirmada",
+     "fecha": "2026-12-05",
+     "horaInicio": "10:00",
+     "horaFin": "11:00",
+     "notaTecnico": null,
+     "clienteId": "9be5bf7c-cc8f-4fd1-9724-5ce5a7252a0b",
+     "clienteNombre": "Carolina Muñoz",
+     "direccion": "Calle Ramírez 415",
+     "comuna": "Castro",
+     "tecnicoId": "1f472b18-dd47-4e51-acba-c5d68ba0afeb",
+     "tecnicoNombre": "Sofía Vargas"
+    }
+   ]
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "visitas_pendientes": {
+  "metodo": "GET",
+  "ruta": "/visitas/pendientes",
+  "rol": "Administrador",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "visitas": [
+    {
+     "id": "4ee5f16c-ea75-4684-aa93-8d77267e641e",
+     "codigo": "VT-00006",
+     "tipo": "soporte",
+     "motivo": "Sin señal o internet lento",
+     "estado": "solicitada",
+     "fecha": "2026-12-02",
+     "horaInicio": "12:00",
+     "horaFin": "13:00",
+     "notaTecnico": null,
+     "clienteId": "78127b0d-15d5-42cb-8933-07b2f035439e",
+     "clienteNombre": "Daniela Fuentes Paz",
+     "direccion": "Av. Alemania 1900",
+     "comuna": "Temuco",
+     "tecnicoId": null,
+     "tecnicoNombre": null
+    },
+    {
+     "id": "ba0b3b83-fa15-47e9-914d-3706b89d926c",
+     "codigo": "VT-00007",
+     "tipo": "soporte",
+     "motivo": "Sin señal o internet lento",
+     "estado": "solicitada",
+     "fecha": "2026-12-03",
+     "horaInicio": "10:00",
+     "horaFin": "11:00",
+     "notaTecnico": null,
+     "clienteId": "1c03d716-5af2-47b5-9ee3-8181bd9b54b2",
+     "clienteNombre": "Rodrigo Silva Oyarzún",
+     "direccion": "Bulnes 770",
+     "comuna": "Osorno",
+     "tecnicoId": null,
+     "tecnicoNombre": null
+    },
+    {
+     "id": "9e461600-872c-4d82-806c-e6ae6002839d",
+     "codigo": "VT-00014",
+     "tipo": "soporte",
+     "motivo": "Internet lento por las tardes",
+     "estado": "solicitada",
+     "fecha": "2026-12-03",
+     "horaInicio": "10:00",
+     "horaFin": "11:00",
+     "notaTecnico": null,
+     "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+     "clienteNombre": "Camila Rojas",
+     "direccion": "Av. Angelmó 1520",
+     "comuna": "Puerto Montt",
+     "tecnicoId": null,
+     "tecnicoNombre": null
+    },
+    {
+     "id": "58c0f393-08a1-4bed-b8b4-bf984211a086",
+     "codigo": "VT-00009",
+     "tipo": "mantencion",
+     "motivo": "Mantención preventiva del equipo",
+     "estado": "solicitada",
+     "fecha": "2026-12-04",
+     "horaInicio": "11:00",
+     "horaFin": "12:00",
+     "notaTecnico": null,
+     "clienteId": "ed304a45-1656-407e-a476-42d43cbfae5c",
+     "clienteNombre": "Patricia Navarro",
+     "direccion": "Pedro de Valdivia 88",
+     "comuna": "Valdivia",
+     "tecnicoId": null,
+     "tecnicoNombre": null
+    }
+   ]
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "visitas_confirmar": {
+  "metodo": "PATCH",
+  "ruta": "/visitas/9e461600-872c-4d82-806c-e6ae6002839d/confirmar",
+  "rol": "Administrador",
+  "peticion": {
+   "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1"
+  },
+  "estado": 200,
+  "respuesta": {
+   "visita": {
+    "id": "9e461600-872c-4d82-806c-e6ae6002839d",
+    "codigo": "VT-00014",
+    "tipo": "soporte",
+    "motivo": "Internet lento por las tardes",
+    "estado": "confirmada",
+    "fecha": "2026-12-03",
+    "horaInicio": "10:00",
+    "horaFin": "11:00",
+    "notaTecnico": null,
+    "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+    "clienteNombre": "Camila Rojas",
+    "direccion": "Av. Angelmó 1520",
+    "comuna": "Puerto Montt",
+    "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+    "tecnicoNombre": "Marcelo Díaz"
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "visitas_tecnico": {
+  "metodo": "GET",
+  "ruta": "/visitas?desde=2026-11-30&hasta=2026-12-05",
+  "rol": "Técnico",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "visitas": [
+    {
+     "id": "fe89fed5-eb1c-4648-b2b5-416cd39b91b4",
+     "codigo": "VT-00001",
+     "tipo": "instalacion",
+     "motivo": "Instalación de fibra óptica",
+     "estado": "realizada",
+     "fecha": "2026-11-30",
+     "horaInicio": "09:00",
+     "horaFin": "10:00",
+     "notaTecnico": null,
+     "clienteId": "cc4c975f-cfd8-45c3-8253-694402d57bd0",
+     "clienteNombre": "Jorge Alarcón Mella",
+     "direccion": "Los Notros 342",
+     "comuna": "Osorno",
+     "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+     "tecnicoNombre": "Marcelo Díaz"
+    },
+    {
+     "id": "02f97c34-a8d2-4337-a92b-a9346649d710",
+     "codigo": "VT-00003",
+     "tipo": "soporte",
+     "motivo": "Sin señal o internet lento",
+     "estado": "realizada",
+     "fecha": "2026-12-01",
+     "horaInicio": "10:00",
+     "horaFin": "11:00",
+     "notaTecnico": null,
+     "clienteId": "802568a4-3c0c-4da4-9457-bb06ecb55625",
+     "clienteNombre": "Felipe Ibarra Soto",
+     "direccion": "Av. Costanera 2210",
+     "comuna": "Puerto Varas",
+     "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+     "tecnicoNombre": "Marcelo Díaz"
+    },
+    {
+     "id": "c3b89f3c-ff01-4d2a-b19d-7801f8a68527",
+     "codigo": "VT-00013",
+     "tipo": "soporte",
+     "motivo": "Sin señal en el segundo piso",
+     "estado": "confirmada",
+     "fecha": "2026-12-02",
+     "horaInicio": "07:00",
+     "horaFin": "08:00",
+     "notaTecnico": null,
+     "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+     "clienteNombre": "Camila Rojas",
+     "direccion": "Av. Angelmó 1520",
+     "comuna": "Puerto Montt",
+     "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+     "tecnicoNombre": "Marcelo Díaz"
+    },
+    {
+     "id": "0fb4a7a3-083a-44fe-baeb-4735c44521c5",
+     "codigo": "VT-00005",
+     "tipo": "mantencion",
+     "motivo": "Mantención preventiva del equipo",
+     "estado": "realizada",
+     "fecha": "2026-12-02",
+     "horaInicio": "09:00",
+     "horaFin": "10:00",
+     "notaTecnico": null,
+     "clienteId": "b58ae8a4-15f7-42fe-a2fa-3e61cb3bf48c",
+     "clienteNombre": "Hernán Gallardo",
+     "direccion": "Pasaje Los Lingues 12",
+     "comuna": "Puerto Montt",
+     "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+     "tecnicoNombre": "Marcelo Díaz"
+    },
+    {
+     "id": "bafc6eb0-25f9-4c71-8900-e2422a6ca883",
+     "codigo": "VT-00011",
+     "tipo": "soporte",
+     "motivo": "Sin señal o internet lento",
+     "estado": "confirmada",
+     "fecha": "2026-12-03",
+     "horaInicio": "08:00",
+     "horaFin": "09:00",
+     "notaTecnico": null,
+     "clienteId": "9be5bf7c-cc8f-4fd1-9724-5ce5a7252a0b",
+     "clienteNombre": "Carolina Muñoz",
+     "direccion": "Calle Ramírez 415",
+     "comuna": "Castro",
+     "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+     "tecnicoNombre": "Marcelo Díaz"
+    },
+    {
+     "id": "9e461600-872c-4d82-806c-e6ae6002839d",
+     "codigo": "VT-00014",
+     "tipo": "soporte",
+     "motivo": "Internet lento por las tardes",
+     "estado": "confirmada",
+     "fecha": "2026-12-03",
+     "horaInicio": "10:00",
+     "horaFin": "11:00",
+     "notaTecnico": null,
+     "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+     "clienteNombre": "Camila Rojas",
+     "direccion": "Av. Angelmó 1520",
+     "comuna": "Puerto Montt",
+     "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+     "tecnicoNombre": "Marcelo Díaz"
+    },
+    {
+     "id": "68a9bb2c-9099-4f23-a587-d9c584b534da",
+     "codigo": "VT-00010",
+     "tipo": "soporte",
+     "motivo": "Sin señal o internet lento",
+     "estado": "confirmada",
+     "fecha": "2026-12-04",
+     "horaInicio": "14:00",
+     "horaFin": "15:00",
+     "notaTecnico": null,
+     "clienteId": "cc4c975f-cfd8-45c3-8253-694402d57bd0",
+     "clienteNombre": "Jorge Alarcón Mella",
+     "direccion": "Los Notros 342",
+     "comuna": "Osorno",
+     "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+     "tecnicoNombre": "Marcelo Díaz"
+    }
+   ]
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "portal_inicio": {
+  "metodo": "GET",
+  "ruta": "/portal/inicio",
+  "rol": "Cliente",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "cliente": {
+    "id": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+    "nombre": "Camila Rojas",
+    "estadoServicio": "activo",
+    "direccion": "Av. Angelmó 1520",
+    "comuna": "Puerto Montt",
+    "planNombre": "Fibra 600",
+    "planVelocidadMbps": 600,
+    "planPrecioClp": 19990
+   },
+   "boletaPendiente": {
+    "id": "373fd4bb-f0a8-47ea-a617-c24552da32ab",
+    "codigo": "CNX-000001",
+    "periodo": "2026-12-01",
+    "montoClp": 19990,
+    "vencimiento": "2026-12-06",
+    "estado": "pendiente",
+    "diasRestantes": 4,
+    "pagoEstado": null,
+    "bloqueada": false,
+    "alerta": true,
+    "vencida": false
+   },
+   "proximaVisita": {
+    "codigo": "VT-00014",
+    "tipo": "soporte",
+    "estado": "confirmada",
+    "fecha": "2026-12-03",
+    "hora": "10:00"
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "portal_boletas": {
+  "metodo": "GET",
+  "ruta": "/portal/boletas",
+  "rol": "Cliente",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "cliente": {
+    "planNombre": "Fibra 600",
+    "planVelocidadMbps": 600
+   },
+   "boletas": [
+    {
+     "id": "373fd4bb-f0a8-47ea-a617-c24552da32ab",
+     "codigo": "CNX-000001",
+     "periodo": "2026-12-01",
+     "montoClp": 19990,
+     "vencimiento": "2026-12-06",
+     "estado": "pendiente",
+     "diasRestantes": 4,
+     "pagoEstado": null,
+     "bloqueada": false,
+     "vencida": false,
+     "alerta": true
+    },
+    {
+     "id": "04135e8a-effa-4919-a46b-a2772e4ec1c8",
+     "codigo": "CNX-000002",
+     "periodo": "2026-11-01",
+     "montoClp": 19990,
+     "vencimiento": "2026-11-16",
+     "estado": "pagada",
+     "diasRestantes": -16,
+     "pagoEstado": null,
+     "bloqueada": false,
+     "vencida": false,
+     "alerta": false
+    },
+    {
+     "id": "37c660e2-4a39-4a04-839f-d0a51b43dcc9",
+     "codigo": "CNX-000003",
+     "periodo": "2026-10-01",
+     "montoClp": 19990,
+     "vencimiento": "2026-10-16",
+     "estado": "pagada",
+     "diasRestantes": -47,
+     "pagoEstado": null,
+     "bloqueada": false,
+     "vencida": false,
+     "alerta": false
+    },
+    {
+     "id": "cdd5560c-2ba7-4262-8989-9608e3caf520",
+     "codigo": "CNX-000004",
+     "periodo": "2026-09-01",
+     "montoClp": 19990,
+     "vencimiento": "2026-09-16",
+     "estado": "pagada",
+     "diasRestantes": -77,
+     "pagoEstado": null,
+     "bloqueada": false,
+     "vencida": false,
+     "alerta": false
+    }
+   ]
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "resumen": {
+  "metodo": "GET",
+  "ruta": "/resumen",
+  "rol": "Administrador",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "indicadores": {
+    "clientesActivos": 8,
+    "clientesCortados": 1,
+    "solicitudesPendientes": 3,
+    "visitasHoy": 2,
+    "boletasPendientes": 8,
+    "montoPorCobrar": 157920,
+    "pagosPorValidar": 0,
+    "pedidosNuevos": 1,
+    "pedidosEnCurso": 2
+   },
+   "proximasVisitas": [
+    {
+     "id": "4ee5f16c-ea75-4684-aa93-8d77267e641e",
+     "codigo": "VT-00006",
+     "tipo": "soporte",
+     "estado": "solicitada",
+     "clienteNombre": "Daniela Fuentes Paz",
+     "comuna": "Temuco",
+     "fecha": "2026-12-02",
+     "horaInicio": "12:00",
+     "tecnicoNombre": null
+    },
+    {
+     "id": "bafc6eb0-25f9-4c71-8900-e2422a6ca883",
+     "codigo": "VT-00011",
+     "tipo": "soporte",
+     "estado": "confirmada",
+     "clienteNombre": "Carolina Muñoz",
+     "comuna": "Castro",
+     "fecha": "2026-12-03",
+     "horaInicio": "08:00",
+     "tecnicoNombre": "Marcelo Díaz"
+    },
+    {
+     "id": "ba0b3b83-fa15-47e9-914d-3706b89d926c",
+     "codigo": "VT-00007",
+     "tipo": "soporte",
+     "estado": "solicitada",
+     "clienteNombre": "Rodrigo Silva Oyarzún",
+     "comuna": "Osorno",
+     "fecha": "2026-12-03",
+     "horaInicio": "10:00",
+     "tecnicoNombre": null
+    },
+    {
+     "id": "9e461600-872c-4d82-806c-e6ae6002839d",
+     "codigo": "VT-00014",
+     "tipo": "soporte",
+     "estado": "confirmada",
+     "clienteNombre": "Camila Rojas",
+     "comuna": "Puerto Montt",
+     "fecha": "2026-12-03",
+     "horaInicio": "10:00",
+     "tecnicoNombre": "Marcelo Díaz"
+    },
+    {
+     "id": "fc80346d-ee55-402f-bdfa-b21117ac4cf3",
+     "codigo": "VT-00008",
+     "tipo": "instalacion",
+     "estado": "confirmada",
+     "clienteNombre": "Felipe Ibarra Soto",
+     "comuna": "Puerto Varas",
+     "fecha": "2026-12-03",
+     "horaInicio": "16:00",
+     "tecnicoNombre": "Sofía Vargas"
+    },
+    {
+     "id": "58c0f393-08a1-4bed-b8b4-bf984211a086",
+     "codigo": "VT-00009",
+     "tipo": "mantencion",
+     "estado": "solicitada",
+     "clienteNombre": "Patricia Navarro",
+     "comuna": "Valdivia",
+     "fecha": "2026-12-04",
+     "horaInicio": "11:00",
+     "tecnicoNombre": null
+    }
+   ]
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "boletas_generar": {
+  "metodo": "POST",
+  "ruta": "/boletas/generar",
+  "rol": "Administrador",
+  "peticion": {
+   "periodo": "2026-12"
+  },
+  "estado": 201,
+  "respuesta": {
+   "periodo": "2026-12",
+   "creadas": 1,
+   "yaExistian": 7,
+   "clientesSinPlan": 0
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "boletas_generar_repetida": {
+  "metodo": "POST",
+  "ruta": "/boletas/generar",
+  "rol": "Administrador",
+  "peticion": {
+   "periodo": "2026-12"
+  },
+  "estado": 201,
+  "respuesta": {
+   "periodo": "2026-12",
+   "creadas": 0,
+   "yaExistian": 8,
+   "clientesSinPlan": 0
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pagos_instrucciones": {
+  "metodo": "GET",
+  "ruta": "/pagos/instrucciones",
+  "rol": "Cliente",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "cuenta": {
+    "banco": "Banco de ejemplo",
+    "tipoCuenta": "Cuenta corriente",
+    "numero": "00000000",
+    "titular": "CONEXSUR SpA",
+    "rut": "00.000.000-0",
+    "correo": "pagos@conexsur.example"
+   },
+   "reglas": [
+    "Transfiere el monto exacto de la boleta (o la suma de las boletas que pagas).",
+    "En el comentario o glosa de la transferencia escribe el código de la boleta (por ejemplo CNX-000123).",
+    "Luego sube aquí la captura o el PDF del comprobante e ingresa el número de operación.",
+    "CONEXSUR confirma el pago contra la cartola del banco. Un comprobante que no corresponde se rechaza."
+   ]
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "comprobante_subir": {
+  "metodo": "POST",
+  "ruta": "/pagos/comprobantes",
+  "rol": "Cliente",
+  "peticion": "<archivo image/png, 136 bytes>",
+  "estado": 201,
+  "respuesta": {
+   "comprobante": {
+    "id": "36cb4870-fca8-4cdd-a74e-aeda70228579",
+    "tipo": "image/png",
+    "tamanoBytes": 136
+   }
+  },
+  "cabeceras": {
+   "RateLimit-Limit": "30",
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "comprobante_tipo_invalido": {
+  "metodo": "POST",
+  "ruta": "/pagos/comprobantes",
+  "rol": "Cliente",
+  "peticion": "<archivo text/plain, 4 bytes>",
+  "estado": 415,
+  "respuesta": {
+   "error": {
+    "codigo": "TIPO_NO_PERMITIDO",
+    "mensaje": "Sube una imagen JPG, PNG o un PDF de hasta 5 MB."
+   }
+  },
+  "cabeceras": {
+   "RateLimit-Limit": "30",
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "comprobante_firma_falsa": {
+  "metodo": "POST",
+  "ruta": "/pagos/comprobantes",
+  "rol": "Cliente",
+  "peticion": "<archivo image/png, 17 bytes>",
+  "estado": 415,
+  "respuesta": {
+   "error": {
+    "codigo": "TIPO_NO_PERMITIDO",
+    "mensaje": "El archivo no corresponde al tipo indicado."
+   }
+  },
+  "cabeceras": {
+   "RateLimit-Limit": "30",
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "transferencia_monto_incorrecto": {
+  "metodo": "POST",
+  "ruta": "/pagos/transferencia",
+  "rol": "Cliente",
+  "peticion": {
+   "boletaIds": [
+    "373fd4bb-f0a8-47ea-a617-c24552da32ab"
+   ],
+   "montoClp": 18990,
+   "nroOperacion": "ab123456",
+   "bancoOrigen": "Banco Estado",
+   "fechaPago": "2026-12-02",
+   "comprobanteId": "36cb4870-fca8-4cdd-a74e-aeda70228579"
+  },
+  "estado": 400,
+  "respuesta": {
+   "error": {
+    "codigo": "VALIDACION",
+    "mensaje": "El monto debe ser exactamente $19.990."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "transferencia": {
+  "metodo": "POST",
+  "ruta": "/pagos/transferencia",
+  "rol": "Cliente",
+  "peticion": {
+   "boletaIds": [
+    "373fd4bb-f0a8-47ea-a617-c24552da32ab"
+   ],
+   "montoClp": 19990,
+   "nroOperacion": "ab123456",
+   "bancoOrigen": "Banco Estado",
+   "fechaPago": "2026-12-02",
+   "comprobanteId": "36cb4870-fca8-4cdd-a74e-aeda70228579"
+  },
+  "estado": 201,
+  "respuesta": {
+   "pago": {
+    "id": "e11b455f-a5eb-40c2-a7e6-4c0f5212df96",
+    "codigo": "PG-00001",
+    "metodo": "transferencia",
+    "estado": "en_revision",
+    "montoClp": 19990,
+    "fechaPago": "2026-12-02",
+    "nroOperacion": "AB123456",
+    "bancoOrigen": "Banco Estado",
+    "folioRecibo": null,
+    "tieneComprobante": true,
+    "motivo": null,
+    "revisadoEn": null,
+    "creadoEn": "2026-12-02T13:37:04.415Z",
+    "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+    "clienteNombre": "Camila Rojas",
+    "clienteRut": "12456789-0",
+    "registradoPor": "Camila Rojas",
+    "revisadoPor": null,
+    "boletas": [
+     {
+      "id": "373fd4bb-f0a8-47ea-a617-c24552da32ab",
+      "codigo": "CNX-000001",
+      "periodo": "2026-12-01",
+      "montoClp": 19990
+     }
+    ]
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "transferencia_comprobante_reusado": {
+  "metodo": "POST",
+  "ruta": "/pagos/transferencia",
+  "rol": "Cliente",
+  "peticion": {
+   "boletaIds": [
+    "373fd4bb-f0a8-47ea-a617-c24552da32ab"
+   ],
+   "montoClp": 19990,
+   "nroOperacion": "ZZ998877",
+   "bancoOrigen": "Banco Estado",
+   "fechaPago": "2026-12-02",
+   "comprobanteId": "36cb4870-fca8-4cdd-a74e-aeda70228579"
+  },
+  "estado": 409,
+  "respuesta": {
+   "error": {
+    "codigo": "CONFLICTO",
+    "mensaje": "Ese comprobante ya se usó en otro pago."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pagos_mios": {
+  "metodo": "GET",
+  "ruta": "/pagos/mios",
+  "rol": "Cliente",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "pagos": [
+    {
+     "id": "e11b455f-a5eb-40c2-a7e6-4c0f5212df96",
+     "codigo": "PG-00001",
+     "metodo": "transferencia",
+     "estado": "en_revision",
+     "montoClp": 19990,
+     "fechaPago": "2026-12-02",
+     "nroOperacion": "AB123456",
+     "bancoOrigen": "Banco Estado",
+     "folioRecibo": null,
+     "tieneComprobante": true,
+     "motivo": null,
+     "revisadoEn": null,
+     "creadoEn": "2026-12-02T13:37:04.415Z",
+     "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+     "clienteNombre": "Camila Rojas",
+     "boletas": [
+      {
+       "id": "373fd4bb-f0a8-47ea-a617-c24552da32ab",
+       "codigo": "CNX-000001",
+       "periodo": "2026-12-01",
+       "montoClp": 19990
+      }
+     ]
+    }
+   ]
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pagos_lista": {
+  "metodo": "GET",
+  "ruta": "/pagos?estado=en_revision&pagina=1&porPagina=2",
+  "rol": "Administrador",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "pagos": [
+    {
+     "id": "e11b455f-a5eb-40c2-a7e6-4c0f5212df96",
+     "codigo": "PG-00001",
+     "metodo": "transferencia",
+     "estado": "en_revision",
+     "montoClp": 19990,
+     "fechaPago": "2026-12-02",
+     "nroOperacion": "AB123456",
+     "bancoOrigen": "Banco Estado",
+     "folioRecibo": null,
+     "tieneComprobante": true,
+     "motivo": null,
+     "revisadoEn": null,
+     "creadoEn": "2026-12-02T13:37:04.415Z",
+     "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+     "clienteNombre": "Camila Rojas",
+     "clienteRut": "12456789-0",
+     "registradoPor": "Camila Rojas",
+     "revisadoPor": null,
+     "boletas": [
+      {
+       "id": "373fd4bb-f0a8-47ea-a617-c24552da32ab",
+       "codigo": "CNX-000001",
+       "periodo": "2026-12-01",
+       "montoClp": 19990
+      }
+     ]
+    }
+   ],
+   "paginacion": {
+    "pagina": 1,
+    "porPagina": 2,
+    "total": 1,
+    "paginas": 1
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pagos_detalle": {
+  "metodo": "GET",
+  "ruta": "/pagos/e11b455f-a5eb-40c2-a7e6-4c0f5212df96",
+  "rol": "Administrador",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "pago": {
+    "id": "e11b455f-a5eb-40c2-a7e6-4c0f5212df96",
+    "codigo": "PG-00001",
+    "metodo": "transferencia",
+    "estado": "en_revision",
+    "montoClp": 19990,
+    "fechaPago": "2026-12-02",
+    "nroOperacion": "AB123456",
+    "bancoOrigen": "Banco Estado",
+    "folioRecibo": null,
+    "tieneComprobante": true,
+    "motivo": null,
+    "revisadoEn": null,
+    "creadoEn": "2026-12-02T13:37:04.415Z",
+    "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+    "clienteNombre": "Camila Rojas",
+    "clienteRut": "12456789-0",
+    "registradoPor": "Camila Rojas",
+    "revisadoPor": null,
+    "boletas": [
+     {
+      "id": "373fd4bb-f0a8-47ea-a617-c24552da32ab",
+      "codigo": "CNX-000001",
+      "periodo": "2026-12-01",
+      "montoClp": 19990
+     }
+    ]
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pagos_comprobante": {
+  "metodo": "GET",
+  "ruta": "/pagos/e11b455f-a5eb-40c2-a7e6-4c0f5212df96/comprobante",
+  "rol": "Administrador",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": "<136 bytes, image/png>",
+  "cabeceras": {
+   "Content-Type": "image/png",
+   "Content-Disposition": "inline",
+   "Cache-Control": "private, no-store"
+  }
+ },
+ "pagos_rechazar_sin_motivo": {
+  "metodo": "POST",
+  "ruta": "/pagos/e11b455f-a5eb-40c2-a7e6-4c0f5212df96/rechazar",
+  "rol": "Administrador",
+  "peticion": {},
+  "estado": 400,
+  "respuesta": {
+   "error": {
+    "codigo": "VALIDACION",
+    "mensaje": "Datos inválidos.",
+    "detalle": [
+     {
+      "campo": "motivo",
+      "mensaje": "Invalid input: expected string, received undefined"
+     }
+    ]
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pagos_rechazar": {
+  "metodo": "POST",
+  "ruta": "/pagos/e11b455f-a5eb-40c2-a7e6-4c0f5212df96/rechazar",
+  "rol": "Administrador",
+  "peticion": {
+   "motivo": "El monto del comprobante no coincide con la cartola"
+  },
+  "estado": 200,
+  "respuesta": {
+   "pago": {
+    "id": "e11b455f-a5eb-40c2-a7e6-4c0f5212df96",
+    "codigo": "PG-00001",
+    "metodo": "transferencia",
+    "estado": "rechazado",
+    "montoClp": 19990,
+    "fechaPago": "2026-12-02",
+    "nroOperacion": "AB123456",
+    "bancoOrigen": "Banco Estado",
+    "folioRecibo": null,
+    "tieneComprobante": true,
+    "motivo": "El monto del comprobante no coincide con la cartola",
+    "revisadoEn": "2026-12-02T13:37:04.449Z",
+    "creadoEn": "2026-12-02T13:37:04.415Z",
+    "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+    "clienteNombre": "Camila Rojas",
+    "clienteRut": "12456789-0",
+    "registradoPor": "Camila Rojas",
+    "revisadoPor": "Andrea Contreras",
+    "boletas": [
+     {
+      "id": "373fd4bb-f0a8-47ea-a617-c24552da32ab",
+      "codigo": "CNX-000001",
+      "periodo": "2026-12-01",
+      "montoClp": 19990
+     }
+    ]
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pagos_aprobar_ya_rechazado": {
+  "metodo": "POST",
+  "ruta": "/pagos/e11b455f-a5eb-40c2-a7e6-4c0f5212df96/aprobar",
+  "rol": "Administrador",
+  "peticion": {},
+  "estado": 409,
+  "respuesta": {
+   "error": {
+    "codigo": "CONFLICTO",
+    "mensaje": "El pago está «rechazado» y no admite esta acción."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pagos_aprobar": {
+  "metodo": "POST",
+  "ruta": "/pagos/a5f236a4-5541-4496-9c50-ffdc6318ecf7/aprobar",
+  "rol": "Administrador",
+  "peticion": {},
+  "estado": 200,
+  "respuesta": {
+   "pago": {
+    "id": "a5f236a4-5541-4496-9c50-ffdc6318ecf7",
+    "codigo": "PG-00002",
+    "metodo": "transferencia",
+    "estado": "aprobado",
+    "montoClp": 19990,
+    "fechaPago": "2026-12-02",
+    "nroOperacion": "AB654321",
+    "bancoOrigen": "Banco Estado",
+    "folioRecibo": null,
+    "tieneComprobante": true,
+    "motivo": null,
+    "revisadoEn": "2026-12-02T13:37:04.475Z",
+    "creadoEn": "2026-12-02T13:37:04.465Z",
+    "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+    "clienteNombre": "Camila Rojas",
+    "clienteRut": "12456789-0",
+    "registradoPor": "Camila Rojas",
+    "revisadoPor": "Andrea Contreras",
+    "boletas": [
+     {
+      "id": "373fd4bb-f0a8-47ea-a617-c24552da32ab",
+      "codigo": "CNX-000001",
+      "periodo": "2026-12-01",
+      "montoClp": 19990
+     }
+    ]
+   },
+   "sugerirReactivar": false
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "boletas_cliente": {
+  "metodo": "GET",
+  "ruta": "/boletas?clienteId=9be5bf7c-cc8f-4fd1-9724-5ce5a7252a0b",
+  "rol": "Administrador",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "boletas": [
+    {
+     "id": "5cf21008-f3f9-4d4f-8587-40621049a775",
+     "codigo": "CNX-000017",
+     "periodo": "2026-12-01",
+     "montoClp": 15990,
+     "vencimiento": "2026-12-14",
+     "estado": "pendiente"
+    },
+    {
+     "id": "3925274a-9370-4681-a10a-a3475743b10b",
+     "codigo": "CNX-000018",
+     "periodo": "2026-11-01",
+     "montoClp": 15990,
+     "vencimiento": "2026-11-16",
+     "estado": "pagada"
+    },
+    {
+     "id": "07b453fd-c32e-4187-a10a-ad7b5f21c782",
+     "codigo": "CNX-000019",
+     "periodo": "2026-10-01",
+     "montoClp": 15990,
+     "vencimiento": "2026-10-16",
+     "estado": "pagada"
+    },
+    {
+     "id": "ddb3e73e-6e78-436a-b2c8-3c47f0d58526",
+     "codigo": "CNX-000020",
+     "periodo": "2026-09-01",
+     "montoClp": 15990,
+     "vencimiento": "2026-09-16",
+     "estado": "pagada"
+    }
+   ]
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "efectivo_tecnico": {
+  "metodo": "POST",
+  "ruta": "/pagos/efectivo",
+  "rol": "Técnico",
+  "peticion": {
+   "clienteId": "9be5bf7c-cc8f-4fd1-9724-5ce5a7252a0b",
+   "boletaIds": [
+    "5cf21008-f3f9-4d4f-8587-40621049a775"
+   ],
+   "montoClp": 15990,
+   "folioRecibo": "r-0001",
+   "fechaPago": "2026-12-02"
+  },
+  "estado": 201,
+  "respuesta": {
+   "pago": {
+    "id": "100b4147-1f28-4771-908c-0ee5391a9a60",
+    "codigo": "PG-00003",
+    "metodo": "efectivo",
+    "estado": "por_rendir",
+    "montoClp": 15990,
+    "fechaPago": "2026-12-02",
+    "nroOperacion": null,
+    "bancoOrigen": null,
+    "folioRecibo": "R-0001",
+    "tieneComprobante": false,
+    "motivo": null,
+    "revisadoEn": null,
+    "creadoEn": "2026-12-02T13:37:04.490Z",
+    "clienteId": "9be5bf7c-cc8f-4fd1-9724-5ce5a7252a0b",
+    "clienteNombre": "Carolina Muñoz",
+    "clienteRut": "13567890-2",
+    "registradoPor": "Marcelo Díaz",
+    "revisadoPor": null,
+    "boletas": [
+     {
+      "id": "5cf21008-f3f9-4d4f-8587-40621049a775",
+      "codigo": "CNX-000017",
+      "periodo": "2026-12-01",
+      "montoClp": 15990
+     }
+    ]
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "efectivo_admin": {
+  "metodo": "POST",
+  "ruta": "/pagos/efectivo",
+  "rol": "Administrador",
+  "peticion": {
+   "clienteId": "78127b0d-15d5-42cb-8933-07b2f035439e",
+   "boletaIds": [
+    "b5fe4d1f-c097-4864-87f4-36c9578c4248"
+   ],
+   "montoClp": 19990,
+   "folioRecibo": "R-0002"
+  },
+  "estado": 201,
+  "respuesta": {
+   "pago": {
+    "id": "571fade4-0f12-492b-826d-401bdf58b51f",
+    "codigo": "PG-00004",
+    "metodo": "efectivo",
+    "estado": "aprobado",
+    "montoClp": 19990,
+    "fechaPago": "2026-12-02",
+    "nroOperacion": null,
+    "bancoOrigen": null,
+    "folioRecibo": "R-0002",
+    "tieneComprobante": false,
+    "motivo": null,
+    "revisadoEn": "2026-12-02T13:37:04.511Z",
+    "creadoEn": "2026-12-02T13:37:04.511Z",
+    "clienteId": "78127b0d-15d5-42cb-8933-07b2f035439e",
+    "clienteNombre": "Daniela Fuentes Paz",
+    "clienteRut": "16789012-1",
+    "registradoPor": "Andrea Contreras",
+    "revisadoPor": "Andrea Contreras",
+    "boletas": [
+     {
+      "id": "b5fe4d1f-c097-4864-87f4-36c9578c4248",
+      "codigo": "CNX-000024",
+      "periodo": "2026-12-01",
+      "montoClp": 19990
+     }
+    ]
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pagos_anular": {
+  "metodo": "POST",
+  "ruta": "/pagos/571fade4-0f12-492b-826d-401bdf58b51f/anular",
+  "rol": "Administrador",
+  "peticion": {
+   "motivo": "El recibo se emitió por un monto equivocado"
+  },
+  "estado": 200,
+  "respuesta": {
+   "pago": {
+    "id": "571fade4-0f12-492b-826d-401bdf58b51f",
+    "codigo": "PG-00004",
+    "metodo": "efectivo",
+    "estado": "anulado",
+    "montoClp": 19990,
+    "fechaPago": "2026-12-02",
+    "nroOperacion": null,
+    "bancoOrigen": null,
+    "folioRecibo": "R-0002",
+    "tieneComprobante": false,
+    "motivo": "El recibo se emitió por un monto equivocado",
+    "revisadoEn": "2026-12-02T13:37:04.519Z",
+    "creadoEn": "2026-12-02T13:37:04.511Z",
+    "clienteId": "78127b0d-15d5-42cb-8933-07b2f035439e",
+    "clienteNombre": "Daniela Fuentes Paz",
+    "clienteRut": "16789012-1",
+    "registradoPor": "Andrea Contreras",
+    "revisadoPor": "Andrea Contreras",
+    "boletas": [
+     {
+      "id": "b5fe4d1f-c097-4864-87f4-36c9578c4248",
+      "codigo": "CNX-000024",
+      "periodo": "2026-12-01",
+      "montoClp": 19990
+     }
+    ]
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pagos_fraude": {
+  "metodo": "POST",
+  "ruta": "/pagos/519113f4-83fc-4ffa-9fab-4dd314cdd024/fraude",
+  "rol": "Administrador",
+  "peticion": {
+   "motivo": "El comprobante no aparece en la cartola del banco"
+  },
+  "estado": 200,
+  "respuesta": {
+   "pago": {
+    "id": "519113f4-83fc-4ffa-9fab-4dd314cdd024",
+    "codigo": "PG-00005",
+    "metodo": "transferencia",
+    "estado": "fraude",
+    "montoClp": 19990,
+    "fechaPago": "2026-12-02",
+    "nroOperacion": "FR000111",
+    "bancoOrigen": "Banco de Chile",
+    "folioRecibo": null,
+    "tieneComprobante": true,
+    "motivo": "El comprobante no aparece en la cartola del banco",
+    "revisadoEn": "2026-12-02T13:37:04.549Z",
+    "creadoEn": "2026-12-02T13:37:04.541Z",
+    "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+    "clienteNombre": "Camila Rojas",
+    "clienteRut": "12456789-0",
+    "registradoPor": "Camila Rojas",
+    "revisadoPor": "Andrea Contreras",
+    "boletas": [
+     {
+      "id": "1318fdad-c8e7-4656-a323-8464ac97e5c8",
+      "codigo": "CNX-000048",
+      "periodo": "2027-01-01",
+      "montoClp": 19990
+     }
+    ]
+   },
+   "servicioCortado": true,
+   "visitaTecnicaRecomendada": true
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "portal_inicio_cortado": {
+  "metodo": "GET",
+  "ruta": "/portal/inicio",
+  "rol": "Cliente",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "cliente": {
+    "id": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+    "nombre": "Camila Rojas",
+    "estadoServicio": "cortado",
+    "direccion": "Av. Angelmó 1520",
+    "comuna": "Puerto Montt",
+    "planNombre": "Fibra 600",
+    "planVelocidadMbps": 600,
+    "planPrecioClp": 19990
+   },
+   "boletaPendiente": {
+    "id": "1318fdad-c8e7-4656-a323-8464ac97e5c8",
+    "codigo": "CNX-000048",
+    "periodo": "2027-01-01",
+    "montoClp": 19990,
+    "vencimiento": "2027-01-10",
+    "estado": "pendiente",
+    "diasRestantes": 39,
+    "pagoEstado": null,
+    "bloqueada": false,
+    "alerta": false,
+    "vencida": false
+   },
+   "proximaVisita": {
+    "codigo": "VT-00014",
+    "tipo": "soporte",
+    "estado": "confirmada",
+    "fecha": "2026-12-03",
+    "hora": "10:00"
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "forbidden_cliente": {
+  "metodo": "GET",
+  "ruta": "/clientes",
+  "rol": "Cliente",
+  "peticion": null,
+  "estado": 403,
+  "respuesta": {
+   "error": {
+    "codigo": "PROHIBIDO",
+    "mensaje": "No tienes permisos para esta acción."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "sin_sesion": {
+  "metodo": "GET",
+  "ruta": "/clientes",
+  "rol": "Público",
+  "peticion": null,
+  "estado": 401,
+  "respuesta": {
+   "error": {
+    "codigo": "NO_AUTENTICADO",
+    "mensaje": "Debes iniciar sesión."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "ruta_inexistente": {
+  "metodo": "GET",
+  "ruta": "/no-existe",
+  "rol": "Administrador",
+  "peticion": null,
+  "estado": 404,
+  "respuesta": {
+   "error": {
+    "codigo": "NO_ENCONTRADO",
+    "mensaje": "Ruta no encontrada."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "visitas_realizar_antes": {
+  "metodo": "PATCH",
+  "ruta": "/visitas/bafc6eb0-25f9-4c71-8900-e2422a6ca883/realizar",
+  "rol": "Técnico",
+  "peticion": {
+   "nota": "Se revisó el equipo y quedó funcionando."
+  },
+  "estado": 409,
+  "respuesta": {
+   "error": {
+    "codigo": "CONFLICTO",
+    "mensaje": "La visita aún no comienza."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "visitas_realizar": {
+  "metodo": "PATCH",
+  "ruta": "/visitas/c3b89f3c-ff01-4d2a-b19d-7801f8a68527/realizar",
+  "rol": "Técnico",
+  "peticion": {
+   "nota": "Se cambió el conector de la roseta y se midió la señal: queda estable."
+  },
+  "estado": 200,
+  "respuesta": {
+   "visita": {
+    "id": "c3b89f3c-ff01-4d2a-b19d-7801f8a68527",
+    "codigo": "VT-00013",
+    "tipo": "soporte",
+    "motivo": "Sin señal en el segundo piso",
+    "estado": "realizada",
+    "fecha": "2026-12-02",
+    "horaInicio": "07:00",
+    "horaFin": "08:00",
+    "notaTecnico": "Se cambió el conector de la roseta y se midió la señal: queda estable.",
+    "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+    "clienteNombre": "Camila Rojas",
+    "direccion": "Av. Angelmó 1520",
+    "comuna": "Puerto Montt",
+    "tecnicoId": "6e4c3684-c58e-46a9-910b-f6e75e3417c1",
+    "tecnicoNombre": "Marcelo Díaz"
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "visitas_realizar_repetida": {
+  "metodo": "PATCH",
+  "ruta": "/visitas/c3b89f3c-ff01-4d2a-b19d-7801f8a68527/realizar",
+  "rol": "Técnico",
+  "peticion": {
+   "nota": "Segundo intento sobre la misma visita."
+  },
+  "estado": 409,
+  "respuesta": {
+   "error": {
+    "codigo": "CONFLICTO",
+    "mensaje": "Solo se puede registrar como realizada una visita confirmada."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "visitas_cancelar": {
+  "metodo": "PATCH",
+  "ruta": "/visitas/6dad00ba-0a0e-4859-871f-d11a7cf1de97/cancelar",
+  "rol": "Cliente",
+  "peticion": {},
+  "estado": 200,
+  "respuesta": {
+   "visita": {
+    "id": "6dad00ba-0a0e-4859-871f-d11a7cf1de97",
+    "codigo": "VT-00015",
+    "tipo": "soporte",
+    "motivo": "Prueba de cancelación del cliente",
+    "estado": "cancelada",
+    "fecha": "2026-12-07",
+    "horaInicio": "09:00",
+    "horaFin": "10:00",
+    "notaTecnico": null,
+    "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+    "clienteNombre": "Camila Rojas",
+    "direccion": "Av. Angelmó 1520",
+    "comuna": "Puerto Montt",
+    "tecnicoId": null,
+    "tecnicoNombre": null
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "visitas_cancelar_repetida": {
+  "metodo": "PATCH",
+  "ruta": "/visitas/6dad00ba-0a0e-4859-871f-d11a7cf1de97/cancelar",
+  "rol": "Cliente",
+  "peticion": {},
+  "estado": 409,
+  "respuesta": {
+   "error": {
+    "codigo": "CONFLICTO",
+    "mensaje": "La visita ya no se puede cancelar."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "productos_cliente": {
+  "metodo": "GET",
+  "ruta": "/productos",
+  "rol": "Cliente",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "productos": [
+    {
+     "id": "f5a61bf4-c82b-41ff-8519-0ebda6574e5b",
+     "nombre": "Cambio a Fibra 600",
+     "descripcion": "Sube tu plan a 600 Mbps. CONEXSUR coordina el cambio contigo.",
+     "tipo": "servicio",
+     "precioClp": 19990,
+     "precioPromocionClp": 17990,
+     "promocionTexto": "Promoción de diciembre",
+     "precioFinalClp": 17990,
+     "activo": true
+    },
+    {
+     "id": "3b47975d-841f-47ab-a34d-58e2e8c94c99",
+     "nombre": "Cambio a Fibra 940",
+     "descripcion": "Sube tu plan a 940 Mbps. CONEXSUR coordina el cambio contigo.",
+     "tipo": "servicio",
+     "precioClp": 24990,
+     "precioPromocionClp": null,
+     "promocionTexto": null,
+     "precioFinalClp": 24990,
+     "activo": true
+    },
+    {
+     "id": "02b30866-344a-4fc7-9b0c-5e3cc804113e",
+     "nombre": "Traslado del servicio",
+     "descripcion": "Cambia tu conexión a otro domicilio dentro de la zona de cobertura.",
+     "tipo": "servicio",
+     "precioClp": 25000,
+     "precioPromocionClp": null,
+     "promocionTexto": null,
+     "precioFinalClp": 25000,
+     "activo": true
+    },
+    {
+     "id": "6214783a-a074-41a7-b73e-6022310ab96c",
+     "nombre": "Cable de red Cat6 (15 m)",
+     "descripcion": "Conexión por cable para computador o televisor.",
+     "tipo": "equipo",
+     "precioClp": 6990,
+     "precioPromocionClp": null,
+     "promocionTexto": null,
+     "precioFinalClp": 6990,
+     "activo": true
+    },
+    {
+     "id": "ad329b66-58cd-4f4c-a4d4-8c3f067caab6",
+     "nombre": "Extensor de señal Wi-Fi",
+     "descripcion": "Lleva la señal a patios y pisos superiores.",
+     "tipo": "equipo",
+     "precioClp": 24990,
+     "precioPromocionClp": 19990,
+     "promocionTexto": "Pack hogar",
+     "precioFinalClp": 19990,
+     "activo": true
+    },
+    {
+     "id": "7acca9e9-029f-4b9d-95f3-ada588da2b03",
+     "nombre": "Router Wi-Fi 6 doble banda",
+     "descripcion": "Mejor cobertura y velocidad en toda la casa.",
+     "tipo": "equipo",
+     "precioClp": 39990,
+     "precioPromocionClp": 34990,
+     "promocionTexto": "Promoción de diciembre",
+     "precioFinalClp": 34990,
+     "activo": true
+    },
+    {
+     "id": "a4b54d50-b657-4a20-aa01-168c160eee29",
+     "nombre": "Antena exterior de largo alcance",
+     "descripcion": "Para sectores rurales con señal débil.",
+     "tipo": "equipo",
+     "precioClp": 54990,
+     "precioPromocionClp": null,
+     "promocionTexto": null,
+     "precioFinalClp": 54990,
+     "activo": true
+    }
+   ]
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "productos_tecnico": {
+  "metodo": "GET",
+  "ruta": "/productos",
+  "rol": "Técnico",
+  "peticion": null,
+  "estado": 403,
+  "respuesta": {
+   "error": {
+    "codigo": "PROHIBIDO",
+    "mensaje": "No tienes permisos para esta acción."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "productos_crear_promo_invalida": {
+  "metodo": "POST",
+  "ruta": "/productos",
+  "rol": "Administrador",
+  "peticion": {
+   "nombre": "Switch de 8 puertos",
+   "descripcion": "Switch Gigabit para repartir la red por la casa.",
+   "tipo": "equipo",
+   "precioClp": 18990,
+   "precioPromocionClp": 20990,
+   "promocionTexto": "Pack hogar"
+  },
+  "estado": 400,
+  "respuesta": {
+   "error": {
+    "codigo": "VALIDACION",
+    "mensaje": "Datos inválidos.",
+    "detalle": [
+     {
+      "campo": "precioPromocionClp",
+      "mensaje": "La promoción necesita un precio menor que el normal y un texto que la describa."
+     }
+    ]
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "productos_crear": {
+  "metodo": "POST",
+  "ruta": "/productos",
+  "rol": "Administrador",
+  "peticion": {
+   "nombre": "Switch de 8 puertos",
+   "descripcion": "Switch Gigabit para repartir la red por la casa.",
+   "tipo": "equipo",
+   "precioClp": 18990
+  },
+  "estado": 201,
+  "respuesta": {
+   "producto": {
+    "id": "8ce56110-c7ea-402f-aa3b-70f5d1033779",
+    "nombre": "Switch de 8 puertos",
+    "descripcion": "Switch Gigabit para repartir la red por la casa.",
+    "tipo": "equipo",
+    "precioClp": 18990,
+    "precioPromocionClp": null,
+    "promocionTexto": null,
+    "precioFinalClp": 18990,
+    "activo": true
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "productos_editar": {
+  "metodo": "PATCH",
+  "ruta": "/productos/8ce56110-c7ea-402f-aa3b-70f5d1033779",
+  "rol": "Administrador",
+  "peticion": {
+   "precioPromocionClp": 15990,
+   "promocionTexto": "Pack hogar"
+  },
+  "estado": 200,
+  "respuesta": {
+   "producto": {
+    "id": "8ce56110-c7ea-402f-aa3b-70f5d1033779",
+    "nombre": "Switch de 8 puertos",
+    "descripcion": "Switch Gigabit para repartir la red por la casa.",
+    "tipo": "equipo",
+    "precioClp": 18990,
+    "precioPromocionClp": 15990,
+    "promocionTexto": "Pack hogar",
+    "precioFinalClp": 15990,
+    "activo": true
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "productos_crear_duplicado": {
+  "metodo": "POST",
+  "ruta": "/productos",
+  "rol": "Administrador",
+  "peticion": {
+   "nombre": "Switch de 8 puertos",
+   "descripcion": "Otro producto con el mismo nombre.",
+   "tipo": "equipo",
+   "precioClp": 19990
+  },
+  "estado": 409,
+  "respuesta": {
+   "error": {
+    "codigo": "CONFLICTO",
+    "mensaje": "Ya existe un producto con ese nombre."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pedidos_crear_cantidad_invalida": {
+  "metodo": "POST",
+  "ruta": "/pedidos",
+  "rol": "Cliente",
+  "peticion": {
+   "items": [
+    {
+     "productoId": "7acca9e9-029f-4b9d-95f3-ada588da2b03",
+     "cantidad": 9
+    }
+   ]
+  },
+  "estado": 400,
+  "respuesta": {
+   "error": {
+    "codigo": "VALIDACION",
+    "mensaje": "Datos inválidos.",
+    "detalle": [
+     {
+      "campo": "items.0.cantidad",
+      "mensaje": "Máximo 5 unidades por producto."
+     }
+    ]
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pedidos_crear": {
+  "metodo": "POST",
+  "ruta": "/pedidos",
+  "rol": "Cliente",
+  "peticion": {
+   "items": [
+    {
+     "productoId": "7acca9e9-029f-4b9d-95f3-ada588da2b03",
+     "cantidad": 1
+    },
+    {
+     "productoId": "f5a61bf4-c82b-41ff-8519-0ebda6574e5b",
+     "cantidad": 1
+    }
+   ],
+   "comentario": "Prefiero que lo traigan en la tarde."
+  },
+  "estado": 201,
+  "respuesta": {
+   "pedido": {
+    "id": "2c9cd40d-4b2b-496f-b0b7-6517c1639a36",
+    "codigo": "PD-00005",
+    "estado": "solicitado",
+    "totalClp": 52980,
+    "direccionEntrega": "Av. Angelmó 1520, Puerto Montt",
+    "comentario": "Prefiero que lo traigan en la tarde.",
+    "notaAdmin": null,
+    "creadoEn": "2026-12-02T13:37:04.708Z",
+    "confirmadoEn": null,
+    "despachadoEn": null,
+    "entregadoEn": null,
+    "canceladoEn": null,
+    "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+    "clienteNombre": "Camila Rojas",
+    "clienteTelefono": "+56 9 9903 3173",
+    "items": [
+     {
+      "productoId": "f5a61bf4-c82b-41ff-8519-0ebda6574e5b",
+      "nombre": "Cambio a Fibra 600",
+      "cantidad": 1,
+      "precioUnitarioClp": 17990
+     },
+     {
+      "productoId": "7acca9e9-029f-4b9d-95f3-ada588da2b03",
+      "nombre": "Router Wi-Fi 6 doble banda",
+      "cantidad": 1,
+      "precioUnitarioClp": 34990
+     }
+    ]
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pedidos_mios": {
+  "metodo": "GET",
+  "ruta": "/pedidos/mios",
+  "rol": "Cliente",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "pedidos": [
+    {
+     "id": "cd82db46-ccbd-4720-8cb7-4a74f5bcfffa",
+     "codigo": "PD-00006",
+     "estado": "solicitado",
+     "totalClp": 31980,
+     "direccionEntrega": "Av. Angelmó 1520, Puerto Montt",
+     "comentario": null,
+     "notaAdmin": null,
+     "creadoEn": "2026-12-02T13:37:04.717Z",
+     "confirmadoEn": null,
+     "despachadoEn": null,
+     "entregadoEn": null,
+     "canceladoEn": null,
+     "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+     "clienteNombre": "Camila Rojas",
+     "clienteTelefono": "+56 9 9903 3173",
+     "items": [
+      {
+       "productoId": "8ce56110-c7ea-402f-aa3b-70f5d1033779",
+       "nombre": "Switch de 8 puertos",
+       "cantidad": 2,
+       "precioUnitarioClp": 15990
+      }
+     ]
+    },
+    {
+     "id": "2c9cd40d-4b2b-496f-b0b7-6517c1639a36",
+     "codigo": "PD-00005",
+     "estado": "solicitado",
+     "totalClp": 52980,
+     "direccionEntrega": "Av. Angelmó 1520, Puerto Montt",
+     "comentario": "Prefiero que lo traigan en la tarde.",
+     "notaAdmin": null,
+     "creadoEn": "2026-12-02T13:37:04.708Z",
+     "confirmadoEn": null,
+     "despachadoEn": null,
+     "entregadoEn": null,
+     "canceladoEn": null,
+     "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+     "clienteNombre": "Camila Rojas",
+     "clienteTelefono": "+56 9 9903 3173",
+     "items": [
+      {
+       "productoId": "f5a61bf4-c82b-41ff-8519-0ebda6574e5b",
+       "nombre": "Cambio a Fibra 600",
+       "cantidad": 1,
+       "precioUnitarioClp": 17990
+      },
+      {
+       "productoId": "7acca9e9-029f-4b9d-95f3-ada588da2b03",
+       "nombre": "Router Wi-Fi 6 doble banda",
+       "cantidad": 1,
+       "precioUnitarioClp": 34990
+      }
+     ]
+    },
+    {
+     "id": "c732a952-b6f1-40ec-9162-00724a0f97b2",
+     "codigo": "PD-00003",
+     "estado": "entregado",
+     "totalClp": 19990,
+     "direccionEntrega": "Av. Angelmó 1520, Puerto Montt",
+     "comentario": null,
+     "notaAdmin": null,
+     "creadoEn": "2026-12-02T13:37:03.762Z",
+     "confirmadoEn": null,
+     "despachadoEn": null,
+     "entregadoEn": null,
+     "canceladoEn": null,
+     "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+     "clienteNombre": "Camila Rojas",
+     "clienteTelefono": "+56 9 9903 3173",
+     "items": [
+      {
+       "productoId": "ad329b66-58cd-4f4c-a4d4-8c3f067caab6",
+       "nombre": "Extensor de señal Wi-Fi",
+       "cantidad": 1,
+       "precioUnitarioClp": 19990
+      }
+     ]
+    }
+   ]
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pedidos_cancelar": {
+  "metodo": "PATCH",
+  "ruta": "/pedidos/cd82db46-ccbd-4720-8cb7-4a74f5bcfffa/cancelar",
+  "rol": "Cliente",
+  "peticion": {},
+  "estado": 200,
+  "respuesta": {
+   "pedido": {
+    "id": "cd82db46-ccbd-4720-8cb7-4a74f5bcfffa",
+    "codigo": "PD-00006",
+    "estado": "cancelado",
+    "totalClp": 31980,
+    "direccionEntrega": "Av. Angelmó 1520, Puerto Montt",
+    "comentario": null,
+    "notaAdmin": null,
+    "creadoEn": "2026-12-02T13:37:04.717Z",
+    "confirmadoEn": null,
+    "despachadoEn": null,
+    "entregadoEn": null,
+    "canceladoEn": "2026-12-02T13:37:04.746Z",
+    "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+    "clienteNombre": "Camila Rojas",
+    "clienteTelefono": "+56 9 9903 3173",
+    "items": [
+     {
+      "productoId": "8ce56110-c7ea-402f-aa3b-70f5d1033779",
+      "nombre": "Switch de 8 puertos",
+      "cantidad": 2,
+      "precioUnitarioClp": 15990
+     }
+    ]
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pedidos_cancelar_repetido": {
+  "metodo": "PATCH",
+  "ruta": "/pedidos/cd82db46-ccbd-4720-8cb7-4a74f5bcfffa/cancelar",
+  "rol": "Cliente",
+  "peticion": {},
+  "estado": 409,
+  "respuesta": {
+   "error": {
+    "codigo": "CONFLICTO",
+    "mensaje": "El pedido ya fue atendido. Para cancelarlo, contacta a CONEXSUR."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pedidos_lista": {
+  "metodo": "GET",
+  "ruta": "/pedidos?estado=solicitado&pagina=1&porPagina=2",
+  "rol": "Administrador",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "pedidos": [
+    {
+     "id": "2c9cd40d-4b2b-496f-b0b7-6517c1639a36",
+     "codigo": "PD-00005",
+     "estado": "solicitado",
+     "totalClp": 52980,
+     "direccionEntrega": "Av. Angelmó 1520, Puerto Montt",
+     "comentario": "Prefiero que lo traigan en la tarde.",
+     "notaAdmin": null,
+     "creadoEn": "2026-12-02T13:37:04.708Z",
+     "confirmadoEn": null,
+     "despachadoEn": null,
+     "entregadoEn": null,
+     "canceladoEn": null,
+     "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+     "clienteNombre": "Camila Rojas",
+     "clienteTelefono": "+56 9 9903 3173",
+     "items": [
+      {
+       "productoId": "f5a61bf4-c82b-41ff-8519-0ebda6574e5b",
+       "nombre": "Cambio a Fibra 600",
+       "cantidad": 1,
+       "precioUnitarioClp": 17990
+      },
+      {
+       "productoId": "7acca9e9-029f-4b9d-95f3-ada588da2b03",
+       "nombre": "Router Wi-Fi 6 doble banda",
+       "cantidad": 1,
+       "precioUnitarioClp": 34990
+      }
+     ]
+    },
+    {
+     "id": "25a1c541-ab9c-42c1-a2ca-c1e2d5cb373f",
+     "codigo": "PD-00001",
+     "estado": "solicitado",
+     "totalClp": 34990,
+     "direccionEntrega": "Los Notros 342, Osorno",
+     "comentario": "Prefiero que lo traigan por la tarde.",
+     "notaAdmin": null,
+     "creadoEn": "2026-12-02T13:37:03.749Z",
+     "confirmadoEn": null,
+     "despachadoEn": null,
+     "entregadoEn": null,
+     "canceladoEn": null,
+     "clienteId": "cc4c975f-cfd8-45c3-8253-694402d57bd0",
+     "clienteNombre": "Jorge Alarcón Mella",
+     "clienteTelefono": "+56 9 8685 9568",
+     "items": [
+      {
+       "productoId": "7acca9e9-029f-4b9d-95f3-ada588da2b03",
+       "nombre": "Router Wi-Fi 6 doble banda",
+       "cantidad": 1,
+       "precioUnitarioClp": 34990
+      }
+     ]
+    }
+   ],
+   "paginacion": {
+    "pagina": 1,
+    "porPagina": 2,
+    "total": 2,
+    "paginas": 1
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pedidos_estado_salto": {
+  "metodo": "PATCH",
+  "ruta": "/pedidos/2c9cd40d-4b2b-496f-b0b7-6517c1639a36/estado",
+  "rol": "Administrador",
+  "peticion": {
+   "estado": "entregado"
+  },
+  "estado": 409,
+  "respuesta": {
+   "error": {
+    "codigo": "CONFLICTO",
+    "mensaje": "No se puede pasar el pedido de «solicitado» a «entregado»."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pedidos_estado_confirmar": {
+  "metodo": "PATCH",
+  "ruta": "/pedidos/2c9cd40d-4b2b-496f-b0b7-6517c1639a36/estado",
+  "rol": "Administrador",
+  "peticion": {
+   "estado": "confirmado",
+   "nota": "Pedido confirmado. Te llamamos para coordinar la entrega."
+  },
+  "estado": 200,
+  "respuesta": {
+   "pedido": {
+    "id": "2c9cd40d-4b2b-496f-b0b7-6517c1639a36",
+    "codigo": "PD-00005",
+    "estado": "confirmado",
+    "totalClp": 52980,
+    "direccionEntrega": "Av. Angelmó 1520, Puerto Montt",
+    "comentario": "Prefiero que lo traigan en la tarde.",
+    "notaAdmin": "Pedido confirmado. Te llamamos para coordinar la entrega.",
+    "creadoEn": "2026-12-02T13:37:04.708Z",
+    "confirmadoEn": "2026-12-02T13:37:04.762Z",
+    "despachadoEn": null,
+    "entregadoEn": null,
+    "canceladoEn": null,
+    "clienteId": "4b5d7005-6075-4852-90c4-cd52eb67e9d5",
+    "clienteNombre": "Camila Rojas",
+    "clienteTelefono": "+56 9 9903 3173",
+    "items": [
+     {
+      "productoId": "f5a61bf4-c82b-41ff-8519-0ebda6574e5b",
+      "nombre": "Cambio a Fibra 600",
+      "cantidad": 1,
+      "precioUnitarioClp": 17990
+     },
+     {
+      "productoId": "7acca9e9-029f-4b9d-95f3-ada588da2b03",
+      "nombre": "Router Wi-Fi 6 doble banda",
+      "cantidad": 1,
+      "precioUnitarioClp": 34990
+     }
+    ]
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pedidos_cancelar_confirmado": {
+  "metodo": "PATCH",
+  "ruta": "/pedidos/2c9cd40d-4b2b-496f-b0b7-6517c1639a36/cancelar",
+  "rol": "Cliente",
+  "peticion": {},
+  "estado": 409,
+  "respuesta": {
+   "error": {
+    "codigo": "CONFLICTO",
+    "mensaje": "El pedido ya fue atendido. Para cancelarlo, contacta a CONEXSUR."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "resumen_pedidos": {
+  "metodo": "GET",
+  "ruta": "/resumen",
+  "rol": "Administrador",
+  "peticion": null,
+  "estado": 200,
+  "respuesta": {
+   "indicadores": {
+    "clientesActivos": 7,
+    "clientesCortados": 2,
+    "solicitudesPendientes": 3,
+    "visitasHoy": 1,
+    "boletasPendientes": 15,
+    "montoPorCobrar": 295850,
+    "pagosPorValidar": 0,
+    "pedidosNuevos": 1,
+    "pedidosEnCurso": 3
+   },
+   "proximasVisitas": [
+    {
+     "id": "4ee5f16c-ea75-4684-aa93-8d77267e641e",
+     "codigo": "VT-00006",
+     "tipo": "soporte",
+     "estado": "solicitada",
+     "clienteNombre": "Daniela Fuentes Paz",
+     "comuna": "Temuco",
+     "fecha": "2026-12-02",
+     "horaInicio": "12:00",
+     "tecnicoNombre": null
+    },
+    {
+     "id": "bafc6eb0-25f9-4c71-8900-e2422a6ca883",
+     "codigo": "VT-00011",
+     "tipo": "soporte",
+     "estado": "confirmada",
+     "clienteNombre": "Carolina Muñoz",
+     "comuna": "Castro",
+     "fecha": "2026-12-03",
+     "horaInicio": "08:00",
+     "tecnicoNombre": "Marcelo Díaz"
+    },
+    {
+     "id": "ba0b3b83-fa15-47e9-914d-3706b89d926c",
+     "codigo": "VT-00007",
+     "tipo": "soporte",
+     "estado": "solicitada",
+     "clienteNombre": "Rodrigo Silva Oyarzún",
+     "comuna": "Osorno",
+     "fecha": "2026-12-03",
+     "horaInicio": "10:00",
+     "tecnicoNombre": null
+    },
+    {
+     "id": "9e461600-872c-4d82-806c-e6ae6002839d",
+     "codigo": "VT-00014",
+     "tipo": "soporte",
+     "estado": "confirmada",
+     "clienteNombre": "Camila Rojas",
+     "comuna": "Puerto Montt",
+     "fecha": "2026-12-03",
+     "horaInicio": "10:00",
+     "tecnicoNombre": "Marcelo Díaz"
+    },
+    {
+     "id": "fc80346d-ee55-402f-bdfa-b21117ac4cf3",
+     "codigo": "VT-00008",
+     "tipo": "instalacion",
+     "estado": "confirmada",
+     "clienteNombre": "Felipe Ibarra Soto",
+     "comuna": "Puerto Varas",
+     "fecha": "2026-12-03",
+     "horaInicio": "16:00",
+     "tecnicoNombre": "Sofía Vargas"
+    },
+    {
+     "id": "58c0f393-08a1-4bed-b8b4-bf984211a086",
+     "codigo": "VT-00009",
+     "tipo": "mantencion",
+     "estado": "solicitada",
+     "clienteNombre": "Patricia Navarro",
+     "comuna": "Valdivia",
+     "fecha": "2026-12-04",
+     "horaInicio": "11:00",
+     "tecnicoNombre": null
+    }
+   ]
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "pedidos_admin_forbidden": {
+  "metodo": "GET",
+  "ruta": "/pedidos",
+  "rol": "Cliente",
+  "peticion": null,
+  "estado": 403,
+  "respuesta": {
+   "error": {
+    "codigo": "PROHIBIDO",
+    "mensaje": "No tienes permisos para esta acción."
+   }
+  },
+  "cabeceras": {
+   "Content-Type": "application/json; charset=utf-8"
+  }
+ },
+ "logout": {
+  "metodo": "POST",
+  "ruta": "/auth/logout",
+  "rol": "Cliente",
+  "peticion": null,
+  "estado": 204,
+  "respuesta": "<0 bytes, >",
+  "cabeceras": {
+   "Set-Cookie": "sesion=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Strict"
+  }
+ }
+}

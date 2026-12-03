@@ -1,0 +1,49 @@
+PRUEBA DE CARGA LOCAL DE LA API DE CONEXSUR
+Fecha: 2026-12-02 03:32 | Node v22.23.4 | Linux x86_64 | CPU: 2 núcleos
+Parámetros: 50 conexiones simultáneas durante 10 s por endpoint, sesión de administrador (una sola vez)
+Volumen de datos: el de demostración (8 clientes, 11 visitas, 3 pagos y 31 boletas); solo lecturas. Con más datos los tiempos serían mayores.
+La API, la base y el generador de carga corren en la misma máquina, por lo que los valores son una referencia.
+
+=== GET /salud ===
+| Stat | 2.5% | 50% | 97.5% | 99% | Avg | Stdev | Max |
+| Latency | 5 ms | 7 ms | 21 ms | 28 ms | 8.6 ms | 4.7 ms | 95 ms |
+| Req/Sec | 2,587 | 2,587 | 5,375 | 6,507 | 5,497.7 | 1,113.06 | 2,587 |
+55k requests in 10.04s, 54.7 MB read
+
+=== GET /resumen ===
+| Stat | 2.5% | 50% | 97.5% | 99% | Avg | Stdev | Max |
+| Latency | 30 ms | 41 ms | 56 ms | 62 ms | 41.21 ms | 6.71 ms | 82 ms |
+| Req/Sec | 1,042 | 1,042 | 1,191 | 1,299 | 1,197.2 | 71.06 | 1,042 |
+12k requests in 10.03s, 30.7 MB read
+
+=== GET /clientes ===
+| Stat | 2.5% | 50% | 97.5% | 99% | Avg | Stdev | Max |
+| Latency | 16 ms | 24 ms | 44 ms | 50 ms | 25.48 ms | 7.14 ms | 73 ms |
+| Req/Sec | 1,797 | 1,797 | 1,915 | 2,179 | 1,923.1 | 100.58 | 1,797 |
+19k requests in 10.04s, 45 MB read
+
+=== GET /planes ===
+| Stat | 2.5% | 50% | 97.5% | 99% | Avg | Stdev | Max |
+| Latency | 9 ms | 13 ms | 26 ms | 30 ms | 14.62 ms | 4.63 ms | 64 ms |
+| Req/Sec | 2,647 | 2,647 | 3,407 | 3,779 | 3,305 | 376.6 | 2,647 |
+36k requests in 11.02s, 47.6 MB read
+
+=== GET /pagos ===
+| Stat | 2.5% | 50% | 97.5% | 99% | Avg | Stdev | Max |
+| Latency | 37 ms | 52 ms | 77 ms | 83 ms | 53.88 ms | 10.11 ms | 93 ms |
+| Req/Sec | 749 | 749 | 941 | 1,024 | 918 | 92.97 | 749 |
+9k requests in 10.04s, 26.5 MB read
+
+=== GET /boletas ===
+| Stat | 2.5% | 50% | 97.5% | 99% | Avg | Stdev | Max |
+| Latency | 11 ms | 17 ms | 33 ms | 37 ms | 18.2 ms | 5.78 ms | 57 ms |
+| Req/Sec | 2,009 | 2,009 | 2,447 | 3,235 | 2,671.2 | 439.77 | 2,009 |
+27k requests in 10.03s, 43 MB read
+
+=== GET /visitas ===
+| Stat | 2.5% | 50% | 97.5% | 99% | Avg | Stdev | Max |
+| Latency | 18 ms | 27 ms | 46 ms | 51 ms | 28.72 ms | 7.24 ms | 65 ms |
+| Req/Sec | 1,507 | 1,507 | 1,667 | 1,985 | 1,710 | 127.7 | 1,507 |
+17k requests in 10.03s, 17 MB read
+
+Todas las respuestas fueron 2xx.

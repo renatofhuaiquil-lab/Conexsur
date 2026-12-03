@@ -1,0 +1,42 @@
+ANÁLISIS ESTÁTICO DE SEGURIDAD (eslint-plugin-security 4.2.1)
+Fecha: 2026-12-02 03:29 | Node v22.23.4
+
+=== server/src ===
+/home/claude/work/codigo/server/src/db/migrar.js
+  17:23  warning  Found readFile from package "node:fs/promises" with non literal argument at index 0  security/detect-non-literal-fs-filename
+/home/claude/work/codigo/server/src/db/semilla.js
+   61:3   warning  Generic Object Injection Sink               security/detect-object-injection
+   78:23  warning  Generic Object Injection Sink               security/detect-object-injection
+  100:20  warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
+  108:8   warning  Generic Object Injection Sink               security/detect-object-injection
+  117:19  warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
+  123:8   warning  Generic Object Injection Sink               security/detect-object-injection
+  131:10  warning  Generic Object Injection Sink               security/detect-object-injection
+/home/claude/work/codigo/server/src/middlewares/autenticar.js
+  9:17  warning  Generic Object Injection Sink  security/detect-object-injection
+/home/claude/work/codigo/server/src/middlewares/validar.js
+  7:33  warning  Function Call Object Injection Sink  security/detect-object-injection
+/home/claude/work/codigo/server/src/modulos/pagos/pagos.servicio.js
+   75:17  warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
+   76:33  warning  Generic Object Injection Sink               security/detect-object-injection
+  219:17  warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
+/home/claude/work/codigo/server/src/utilidades/rut.js
+  14:20  warning  Function Call Object Injection Sink  security/detect-object-injection
+✖ 14 problems (0 errors, 14 warnings)
+
+=== client/src ===
+/home/claude/work/codigo/client/src/componentes/DetallePago.jsx
+  146:49  warning  Generic Object Injection Sink  security/detect-object-injection
+  147:52  warning  Generic Object Injection Sink  security/detect-object-injection
+  165:44  warning  Generic Object Injection Sink  security/detect-object-injection
+  165:73  warning  Generic Object Injection Sink  security/detect-object-injection
+  166:16  warning  Generic Object Injection Sink  security/detect-object-injection
+/home/claude/work/codigo/client/src/componentes/RutaProtegida.jsx
+  6:36  warning  Generic Object Injection Sink  security/detect-object-injection
+/home/claude/work/codigo/client/src/componentes/ui.jsx
+  17:160  warning  Generic Object Injection Sink  security/detect-object-injection
+  34:125  warning  Generic Object Injection Sink  security/detect-object-injection
+/home/claude/work/codigo/client/src/paginas/portal/NuevaVisita.jsx
+  146:66  warning  Generic Object Injection Sink  security/detect-object-injection
+  251:46  warning  Generic Object Injection Sink  security/detect-object-injection
+✖ 10 problems (0 errors, 10 warnings)

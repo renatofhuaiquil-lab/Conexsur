@@ -1,0 +1,93 @@
+VERIFICACIÓN DE CONCURRENCIA DE CONEXSUR
+Fecha de ejecución: 2026-12-01 01:08 (hora del servidor de ejecución)
+Node.js: v22.23.4   PostgreSQL: 16.15
+Comando: node --env-file=.env.test tests/verificacion/concurrencia.js   (carpeta server, base de pruebas)
+
+=== 1. Código del proyecto (con bloqueo transaccional y restricción de exclusión) ===
+--- ejecución 1 (código de salida 0) ---
+Verificación de concurrencia (base de pruebas)
+
+OK  1. Seis clientes reservan a la vez la última franja de un técnico
+    respuestas: {"201":1,"409":5}  (64 ms)
+OK  2. Dos confirmaciones simultáneas con el mismo técnico y horario
+    respuestas: {"200":1,"409":1}  (10 ms)
+OK  3. Dos transferencias simultáneas por la misma boleta
+    respuestas: {"201":1,"409":1}  (21 ms)
+OK  4. Dos aprobaciones simultáneas del mismo pago
+    respuestas: {"200":1,"409":1}  (11 ms)
+
+4 de 4 experimentos de concurrencia aprobados.
+
+--- ejecución 2 (código de salida 0) ---
+Verificación de concurrencia (base de pruebas)
+
+OK  1. Seis clientes reservan a la vez la última franja de un técnico
+    respuestas: {"201":1,"409":5}  (58 ms)
+OK  2. Dos confirmaciones simultáneas con el mismo técnico y horario
+    respuestas: {"200":1,"409":1}  (9 ms)
+OK  3. Dos transferencias simultáneas por la misma boleta
+    respuestas: {"201":1,"409":1}  (20 ms)
+OK  4. Dos aprobaciones simultáneas del mismo pago
+    respuestas: {"200":1,"409":1}  (10 ms)
+
+4 de 4 experimentos de concurrencia aprobados.
+
+--- ejecución 3 (código de salida 0) ---
+Verificación de concurrencia (base de pruebas)
+
+OK  1. Seis clientes reservan a la vez la última franja de un técnico
+    respuestas: {"201":1,"409":5}  (58 ms)
+OK  2. Dos confirmaciones simultáneas con el mismo técnico y horario
+    respuestas: {"200":1,"409":1}  (9 ms)
+OK  3. Dos transferencias simultáneas por la misma boleta
+    respuestas: {"201":1,"409":1}  (17 ms)
+OK  4. Dos aprobaciones simultáneas del mismo pago
+    respuestas: {"200":1,"409":1}  (9 ms)
+
+4 de 4 experimentos de concurrencia aprobados.
+
+=== 2. Control positivo: el mismo código con una pausa artificial de 50 ms dentro de la transacción ===
+(código de salida 0)
+Verificación de concurrencia (base de pruebas)
+
+OK  1. Seis clientes reservan a la vez la última franja de un técnico
+    respuestas: {"201":1,"409":5}  (100 ms)
+OK  2. Dos confirmaciones simultáneas con el mismo técnico y horario
+    respuestas: {"200":1,"409":1}  (11 ms)
+OK  3. Dos transferencias simultáneas por la misma boleta
+    respuestas: {"201":1,"409":1}  (17 ms)
+OK  4. Dos aprobaciones simultáneas del mismo pago
+    respuestas: {"200":1,"409":1}  (10 ms)
+
+4 de 4 experimentos de concurrencia aprobados.
+
+=== 3. Control negativo: sin pg_advisory_xact_lock y con la misma pausa de 50 ms ===
+Se espera que el experimento 1 FALLE: sin el bloqueo, las seis reservas pasan la comprobación de capacidad antes de que alguna se confirme.
+--- repetición 1 (código de salida 1) ---
+Verificación de concurrencia (base de pruebas)
+
+
+FALLÓ: 1. Seis clientes reservan a la vez la última franja de un técnico: respuestas {"201":6}
++ actual - expected
+
+  {
++   '201': 6
+-   '201': 1,
+-   '409': 5
+  }
+
+--- repetición 2 (código de salida 1) ---
+Verificación de concurrencia (base de pruebas)
+
+
+FALLÓ: 1. Seis clientes reservan a la vez la última franja de un técnico: respuestas {"201":6}
++ actual - expected
+
+  {
++   '201': 6
+-   '201': 1,
+-   '409': 5
+  }
+
+=== Restauración ===
+El archivo visitas.servicio.js se restauró a su contenido original después de los controles (verificado con git status).

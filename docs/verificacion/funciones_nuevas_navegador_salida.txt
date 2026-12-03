@@ -1,0 +1,22 @@
+FUNCIONES NUEVAS EN NAVEGADOR | 2026-12-02 10:32 | http://localhost:5173
+OK     cliente: la tienda muestra planes, servicios y equipos con su promoción
+OK     cliente: arma un pedido con promoción y lo envía (total $76.970)
+OK     cliente: el pedido aparece en «Mis pedidos» como Solicitado
+OK     administrador: confirma el pedido con un mensaje para el cliente
+OK     administrador: lo marca en camino
+OK     administrador: lo marca como entregado y aparece en «Entregados»
+OK     cliente: ve el pedido Entregado y el mensaje del administrador
+OK     administrador: crea un producto con promoción en el catálogo
+OK     administrador: una promoción más cara que el precio normal se rechaza con un mensaje
+OK     administrador: oculta el producto
+OK     cliente: el producto oculto ya no aparece en la tienda
+OK     administrador: el resumen muestra el indicador de pedidos
+OK     cliente: solicita una visita y la cancela; deja de aparecer en su lista
+OK     técnico: registra una visita ya iniciada como realizada, con su nota
+OK     cliente: ve la nota del técnico en su visita realizada
+OK     técnico: una visita que aún no comienza no se puede registrar (muestra desde qué hora)
+OK     cliente: sin errores de consola de la aplicación durante el recorrido
+OK     administrador: sin errores de consola de la aplicación durante el recorrido
+OK     técnico: sin errores de consola de la aplicación durante el recorrido
+
+19 de 19 comprobaciones correctas

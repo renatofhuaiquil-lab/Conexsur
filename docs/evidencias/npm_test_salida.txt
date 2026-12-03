@@ -1,0 +1,577 @@
+SALIDA DE npm test (carpeta server)
+Fecha: 2026-12-02 (después de agregar las mejoras M-01 a M-04 y la migración 004)
+Node.js: v22.23.4   PostgreSQL: 16.15
+Comando: npm test
+
+
+> conexsur-servidor@0.1.0 test
+> node --test --test-concurrency=1 --env-file=.env.test tests/*.test.js
+
+TAP version 13
+# Subtest: login correcto entrega cookie httpOnly y /me devuelve el usuario
+ok 1 - login correcto entrega cookie httpOnly y /me devuelve el usuario
+  ---
+  duration_ms: 325.283396
+  type: 'test'
+  ...
+# Subtest: login incorrecto no revela si el correo existe
+ok 2 - login incorrecto no revela si el correo existe
+  ---
+  duration_ms: 129.946164
+  type: 'test'
+  ...
+# Subtest: datos inválidos devuelven 400 con detalle
+ok 3 - datos inválidos devuelven 400 con detalle
+  ---
+  duration_ms: 5.091363
+  type: 'test'
+  ...
+# Subtest: rutas protegidas exigen sesión y respetan el rol
+ok 4 - rutas protegidas exigen sesión y respetan el rol
+  ---
+  duration_ms: 64.315646
+  type: 'test'
+  ...
+# Subtest: logout elimina la sesión
+ok 5 - logout elimina la sesión
+  ---
+  duration_ms: 64.575371
+  type: 'test'
+  ...
+# Subtest: 5 intentos fallidos bloquean la cuenta temporalmente
+ok 6 - 5 intentos fallidos bloquean la cuenta temporalmente
+  ---
+  duration_ms: 328.797816
+  type: 'test'
+  ...
+# Subtest: un Origin ajeno es rechazado en métodos que modifican datos
+ok 7 - un Origin ajeno es rechazado en métodos que modifican datos
+  ---
+  duration_ms: 2.397942
+  type: 'test'
+  ...
+# Subtest: HU-03: registra un cliente y normaliza el RUT
+ok 8 - HU-03: registra un cliente y normaliza el RUT
+  ---
+  duration_ms: 201.518461
+  type: 'test'
+  ...
+# Subtest: HU-03: rechaza RUT con dígito verificador incorrecto
+ok 9 - HU-03: rechaza RUT con dígito verificador incorrecto
+  ---
+  duration_ms: 7.871903
+  type: 'test'
+  ...
+# Subtest: HU-03: rechaza RUT duplicado con 409
+ok 10 - HU-03: rechaza RUT duplicado con 409
+  ---
+  duration_ms: 11.640606
+  type: 'test'
+  ...
+# Subtest: HU-04: ficha del cliente y cambio de estado con registro de quién y cuándo
+ok 11 - HU-04: ficha del cliente y cambio de estado con registro de quién y cuándo
+  ---
+  duration_ms: 41.203809
+  type: 'test'
+  ...
+# Subtest: HU-04: identificador inválido o inexistente
+ok 12 - HU-04: identificador inválido o inexistente
+  ---
+  duration_ms: 9.315625
+  type: 'test'
+  ...
+# Subtest: Una inyección SQL en el RUT no pasa la validación
+ok 13 - Una inyección SQL en el RUT no pasa la validación
+  ---
+  duration_ms: 6.283739
+  type: 'test'
+  ...
+# Subtest: GET /planes exige sesión y lista los planes activos
+ok 14 - GET /planes exige sesión y lista los planes activos
+  ---
+  duration_ms: 5.436787
+  type: 'test'
+  ...
+# Subtest: RNF-11: metadatos y desplazamiento de la paginación
+ok 15 - RNF-11: metadatos y desplazamiento de la paginación
+  ---
+  duration_ms: 365.751212
+  type: 'test'
+  ...
+# Subtest: RNF-11: el listado de clientes se entrega por páginas de 20
+ok 16 - RNF-11: el listado de clientes se entrega por páginas de 20
+  ---
+  duration_ms: 14.542168
+  type: 'test'
+  ...
+# Subtest: RNF-11: el tamaño de página se puede ajustar hasta 100
+ok 17 - RNF-11: el tamaño de página se puede ajustar hasta 100
+  ---
+  duration_ms: 7.699721
+  type: 'test'
+  ...
+# Subtest: RNF-11: rechaza parámetros de página inválidos con 400
+ok 18 - RNF-11: rechaza parámetros de página inválidos con 400
+  ---
+  duration_ms: 22.8284
+  type: 'test'
+  ...
+# Subtest: RNF-11: el listado de pagos también entrega metadatos de paginación
+ok 19 - RNF-11: el listado de pagos también entrega metadatos de paginación
+  ---
+  duration_ms: 5.497549
+  type: 'test'
+  ...
+# Subtest: Boletas: se generan una por cliente activo con plan, con vencimiento el día 10
+ok 20 - Boletas: se generan una por cliente activo con plan, con vencimiento el día 10
+  ---
+  duration_ms: 711.681832
+  type: 'test'
+  ...
+# Subtest: Boletas: generar el mismo periodo dos veces no duplica
+ok 21 - Boletas: generar el mismo periodo dos veces no duplica
+  ---
+  duration_ms: 8.392143
+  type: 'test'
+  ...
+# Subtest: Boletas: no se generan más allá del mes siguiente y solo el administrador puede hacerlo
+ok 22 - Boletas: no se generan más allá del mes siguiente y solo el administrador puede hacerlo
+  ---
+  duration_ms: 14.476303
+  type: 'test'
+  ...
+# Subtest: Portal: la boleta muestra su código para la glosa y el estado del pago
+ok 23 - Portal: la boleta muestra su código para la glosa y el estado del pago
+  ---
+  duration_ms: 9.383848
+  type: 'test'
+  ...
+# Subtest: Instrucciones: solo el cliente ve los datos de la cuenta
+ok 24 - Instrucciones: solo el cliente ve los datos de la cuenta
+  ---
+  duration_ms: 3.660097
+  type: 'test'
+  ...
+# Subtest: Comprobante: acepta JPG, PNG y PDF, y rechaza otros tipos o contenido que no corresponde
+ok 25 - Comprobante: acepta JPG, PNG y PDF, y rechaza otros tipos o contenido que no corresponde
+  ---
+  duration_ms: 20.653587
+  type: 'test'
+  ...
+# Subtest: Comprobante: más de 5 MB se rechaza con 413
+ok 26 - Comprobante: más de 5 MB se rechaza con 413
+  ---
+  duration_ms: 21.055767
+  type: 'test'
+  ...
+# Subtest: Comprobante: exige sesión
+ok 27 - Comprobante: exige sesión
+  ---
+  duration_ms: 2.23613
+  type: 'test'
+  ...
+# Subtest: Transferencia: el monto debe ser exacto
+ok 28 - Transferencia: el monto debe ser exacto
+  ---
+  duration_ms: 15.226319
+  type: 'test'
+  ...
+# Subtest: Transferencia: no se puede pagar la boleta de otro cliente
+ok 29 - Transferencia: no se puede pagar la boleta de otro cliente
+  ---
+  duration_ms: 14.089596
+  type: 'test'
+  ...
+# Subtest: Transferencia: la fecha no puede ser futura ni muy antigua
+ok 30 - Transferencia: la fecha no puede ser futura ni muy antigua
+  ---
+  duration_ms: 22.747927
+  type: 'test'
+  ...
+# Subtest: Transferencia: queda en revisión, la boleta sigue pendiente y el cliente ve el estado
+ok 31 - Transferencia: queda en revisión, la boleta sigue pendiente y el cliente ve el estado
+  ---
+  duration_ms: 23.037747
+  type: 'test'
+  ...
+# Subtest: Transferencia: el mismo número de operación, el mismo comprobante o la misma boleta no se reutilizan
+ok 32 - Transferencia: el mismo número de operación, el mismo comprobante o la misma boleta no se reutilizan
+  ---
+  duration_ms: 45.33414
+  type: 'test'
+  ...
+# Subtest: Transferencia: un comprobante subido por otra persona no se puede usar
+ok 33 - Transferencia: un comprobante subido por otra persona no se puede usar
+  ---
+  duration_ms: 8.809433
+  type: 'test'
+  ...
+# Subtest: Transferencia: una sola transferencia puede pagar varias boletas
+ok 34 - Transferencia: una sola transferencia puede pagar varias boletas
+  ---
+  duration_ms: 16.149316
+  type: 'test'
+  ...
+# Subtest: Revisión: solo el administrador lista y resuelve pagos
+ok 35 - Revisión: solo el administrador lista y resuelve pagos
+  ---
+  duration_ms: 18.736236
+  type: 'test'
+  ...
+# Subtest: Revisión: aprobar marca las boletas como pagadas y queda registrado quién lo hizo
+ok 36 - Revisión: aprobar marca las boletas como pagadas y queda registrado quién lo hizo
+  ---
+  duration_ms: 23.378665
+  type: 'test'
+  ...
+# Subtest: Revisión: rechazar exige motivo, deja la boleta por cobrar y permite reintentar hasta 3 veces
+ok 37 - Revisión: rechazar exige motivo, deja la boleta por cobrar y permite reintentar hasta 3 veces
+  ---
+  duration_ms: 98.38345
+  type: 'test'
+  ...
+# Subtest: Revisión: una transferencia por dos boletas, aprobada, deja ambas pagadas
+ok 38 - Revisión: una transferencia por dos boletas, aprobada, deja ambas pagadas
+  ---
+  duration_ms: 12.001768
+  type: 'test'
+  ...
+# Subtest: Efectivo: lo registra el administrador o un técnico; el cliente no puede
+ok 39 - Efectivo: lo registra el administrador o un técnico; el cliente no puede
+  ---
+  duration_ms: 4.828307
+  type: 'test'
+  ...
+# Subtest: Efectivo recibido por un técnico queda por rendir hasta que el administrador lo confirma
+ok 40 - Efectivo recibido por un técnico queda por rendir hasta que el administrador lo confirma
+  ---
+  duration_ms: 28.058227
+  type: 'test'
+  ...
+# Subtest: Efectivo recibido por el administrador queda aprobado de inmediato
+ok 41 - Efectivo recibido por el administrador queda aprobado de inmediato
+  ---
+  duration_ms: 18.118399
+  type: 'test'
+  ...
+# Subtest: Efectivo: el folio del recibo no se repite y el monto debe ser exacto
+ok 42 - Efectivo: el folio del recibo no se repite y el monto debe ser exacto
+  ---
+  duration_ms: 13.866245
+  type: 'test'
+  ...
+# Subtest: Boletas por cliente: administrador y técnico pueden consultarlas para registrar un cobro
+ok 43 - Boletas por cliente: administrador y técnico pueden consultarlas para registrar un cobro
+  ---
+  duration_ms: 9.193142
+  type: 'test'
+  ...
+# Subtest: Anular: un pago aprobado se anula con motivo y la boleta vuelve a quedar por cobrar
+ok 44 - Anular: un pago aprobado se anula con motivo y la boleta vuelve a quedar por cobrar
+  ---
+  duration_ms: 32.743884
+  type: 'test'
+  ...
+# Subtest: Fraude: se marca con motivo, se corta el servicio y se recomienda enviar un técnico
+ok 45 - Fraude: se marca con motivo, se corta el servicio y se recomienda enviar un técnico
+  ---
+  duration_ms: 28.507736
+  type: 'test'
+  ...
+# Subtest: Fraude: no aplica a pagos en efectivo
+ok 46 - Fraude: no aplica a pagos en efectivo
+  ---
+  duration_ms: 11.866625
+  type: 'test'
+  ...
+# Subtest: Aprobar el pago de un cliente cortado sin deuda sugiere reactivar el servicio
+ok 47 - Aprobar el pago de un cliente cortado sin deuda sugiere reactivar el servicio
+  ---
+  duration_ms: 24.34767
+  type: 'test'
+  ...
+# Subtest: Comprobante: lo ve el administrador y el cliente dueño, nadie más
+ok 48 - Comprobante: lo ve el administrador y el cliente dueño, nadie más
+  ---
+  duration_ms: 24.706346
+  type: 'test'
+  ...
+# Subtest: Resumen: el administrador ve cuántos pagos faltan por validar
+ok 49 - Resumen: el administrador ve cuántos pagos faltan por validar
+  ---
+  duration_ms: 5.611976
+  type: 'test'
+  ...
+# Subtest: BD: las transiciones de estado inválidas se rechazan
+ok 50 - BD: las transiciones de estado inválidas se rechazan
+  ---
+  duration_ms: 5.896983
+  type: 'test'
+  ...
+# Subtest: BD: rechazar, anular o marcar fraude sin motivo falla
+ok 51 - BD: rechazar, anular o marcar fraude sin motivo falla
+  ---
+  duration_ms: 17.023742
+  type: 'test'
+  ...
+# Subtest: BD: una boleta no puede tener dos pagos vigentes
+ok 52 - BD: una boleta no puede tener dos pagos vigentes
+  ---
+  duration_ms: 14.037431
+  type: 'test'
+  ...
+# Subtest: BD: una transferencia sin comprobante o un efectivo sin folio no se pueden guardar
+ok 53 - BD: una transferencia sin comprobante o un efectivo sin folio no se pueden guardar
+  ---
+  duration_ms: 22.15628
+  type: 'test'
+  ...
+# Subtest: Catálogo: el administrador crea productos y el cliente solo ve los activos con su precio final
+ok 54 - Catálogo: el administrador crea productos y el cliente solo ve los activos con su precio final
+  ---
+  duration_ms: 518.565064
+  type: 'test'
+  ...
+# Subtest: Catálogo: solo el administrador modifica; el técnico no ve el catálogo
+ok 55 - Catálogo: solo el administrador modifica; el técnico no ve el catálogo
+  ---
+  duration_ms: 23.443583
+  type: 'test'
+  ...
+# Subtest: Catálogo: rechaza promociones inválidas, precios inválidos y nombres repetidos
+ok 56 - Catálogo: rechaza promociones inválidas, precios inválidos y nombres repetidos
+  ---
+  duration_ms: 29.466306
+  type: 'test'
+  ...
+# Subtest: Catálogo: se edita el precio, se quita la promoción y se desactiva un producto
+ok 57 - Catálogo: se edita el precio, se quita la promoción y se desactiva un producto
+  ---
+  duration_ms: 29.768055
+  type: 'test'
+  ...
+# Subtest: Pedido: el cliente pide productos; queda Solicitado con código, dirección de entrega y total con promoción
+ok 58 - Pedido: el cliente pide productos; queda Solicitado con código, dirección de entrega y total con promoción
+  ---
+  duration_ms: 18.274069
+  type: 'test'
+  ...
+# Subtest: Pedido: el precio y el nombre quedan copiados; cambiar el catálogo después no altera el pedido
+ok 59 - Pedido: el precio y el nombre quedan copiados; cambiar el catálogo después no altera el pedido
+  ---
+  duration_ms: 24.340138
+  type: 'test'
+  ...
+# Subtest: Pedido: rechaza pedidos vacíos, productos repetidos, cantidades fuera de rango y productos inexistentes o inactivos
+ok 60 - Pedido: rechaza pedidos vacíos, productos repetidos, cantidades fuera de rango y productos inexistentes o inactivos
+  ---
+  duration_ms: 48.505693
+  type: 'test'
+  ...
+# Subtest: Pedido: solo el cliente pide, y cada cliente ve únicamente los suyos
+ok 61 - Pedido: solo el cliente pide, y cada cliente ve únicamente los suyos
+  ---
+  duration_ms: 31.317466
+  type: 'test'
+  ...
+# Subtest: Pedido: un cliente no puede tener más de 5 pedidos esperando respuesta
+ok 62 - Pedido: un cliente no puede tener más de 5 pedidos esperando respuesta
+  ---
+  duration_ms: 70.309567
+  type: 'test'
+  ...
+# Subtest: Pedido: el cliente cancela mientras está Solicitado; confirmado ya no, y no puede cancelar el de otro
+ok 63 - Pedido: el cliente cancela mientras está Solicitado; confirmado ya no, y no puede cancelar el de otro
+  ---
+  duration_ms: 61.476174
+  type: 'test'
+  ...
+# Subtest: Administrador: lista los pedidos paginados con filtro por estado; los demás roles no pueden
+ok 64 - Administrador: lista los pedidos paginados con filtro por estado; los demás roles no pueden
+  ---
+  duration_ms: 19.503921
+  type: 'test'
+  ...
+# Subtest: Administrador: atiende un pedido de Solicitado a Entregado y cada paso queda con su fecha y su auditoría
+ok 65 - Administrador: atiende un pedido de Solicitado a Entregado y cada paso queda con su fecha y su auditoría
+  ---
+  duration_ms: 30.062293
+  type: 'test'
+  ...
+# Subtest: Administrador: no puede saltarse pasos, cancelar exige motivo y los estados inválidos se rechazan
+ok 66 - Administrador: no puede saltarse pasos, cancelar exige motivo y los estados inválidos se rechazan
+  ---
+  duration_ms: 33.719162
+  type: 'test'
+  ...
+# Subtest: Resumen: el administrador ve los pedidos nuevos y los que están en curso
+ok 67 - Resumen: el administrador ve los pedidos nuevos y los que están en curso
+  ---
+  duration_ms: 41.358749
+  type: 'test'
+  ...
+# Subtest: BD: las transiciones inválidas, las cantidades fuera de rango y las promociones inválidas se rechazan
+ok 68 - BD: las transiciones inválidas, las cantidades fuera de rango y las promociones inválidas se rechazan
+  ---
+  duration_ms: 53.420377
+  type: 'test'
+  ...
+# Subtest: RUT: dígito verificador válido e inválido
+ok 69 - RUT: dígito verificador válido e inválido
+  ---
+  duration_ms: 1.128911
+  type: 'test'
+  ...
+# Subtest: Claves: hash distinto cada vez y verificación correcta
+ok 70 - Claves: hash distinto cada vez y verificación correcta
+  ---
+  duration_ms: 184.362951
+  type: 'test'
+  ...
+# Subtest: HU-07: el cliente ve franjas disponibles y solicita una visita (queda Pendiente con código)
+ok 71 - HU-07: el cliente ve franjas disponibles y solicita una visita (queda Pendiente con código)
+  ---
+  duration_ms: 566.953869
+  type: 'test'
+  ...
+# Subtest: HU-07: no permite dos visitas del mismo cliente en el mismo horario
+ok 72 - HU-07: no permite dos visitas del mismo cliente en el mismo horario
+  ---
+  duration_ms: 11.20566
+  type: 'test'
+  ...
+# Subtest: HU-07: un horario sin técnicos libres deja de ofrecerse y no se puede reservar
+ok 73 - HU-07: un horario sin técnicos libres deja de ofrecerse y no se puede reservar
+  ---
+  duration_ms: 256.337196
+  type: 'test'
+  ...
+# Subtest: HU-07: rechaza horarios pasados, domingos y datos inválidos
+ok 74 - HU-07: rechaza horarios pasados, domingos y datos inválidos
+  ---
+  duration_ms: 25.687472
+  type: 'test'
+  ...
+# Subtest: Solo el cliente solicita; solo el administrador confirma
+ok 75 - Solo el cliente solicita; solo el administrador confirma
+  ---
+  duration_ms: 6.927789
+  type: 'test'
+  ...
+# Subtest: HU-09: el administrador ve pendientes y confirma con un técnico (estado Confirmada)
+ok 76 - HU-09: el administrador ve pendientes y confirma con un técnico (estado Confirmada)
+  ---
+  duration_ms: 30.675557
+  type: 'test'
+  ...
+# Subtest: HU-09: impide asignar un técnico con otra visita confirmada en ese horario
+ok 77 - HU-09: impide asignar un técnico con otra visita confirmada en ese horario
+  ---
+  duration_ms: 17.911027
+  type: 'test'
+  ...
+# Subtest: HU-08: calendario del administrador (todo) y del técnico (solo lo suyo)
+ok 78 - HU-08: calendario del administrador (todo) y del técnico (solo lo suyo)
+  ---
+  duration_ms: 12.954229
+  type: 'test'
+  ...
+# Subtest: GET /tecnicos lista técnicos activos solo al administrador
+ok 79 - GET /tecnicos lista técnicos activos solo al administrador
+  ---
+  duration_ms: 5.657985
+  type: 'test'
+  ...
+# Subtest: HU-12 y HU-13: portal con plan, estado, boleta con alerta y próxima visita
+ok 80 - HU-12 y HU-13: portal con plan, estado, boleta con alerta y próxima visita
+  ---
+  duration_ms: 17.060944
+  type: 'test'
+  ...
+# Subtest: Resumen del administrador
+ok 81 - Resumen del administrador
+  ---
+  duration_ms: 10.911678
+  type: 'test'
+  ...
+# Subtest: M-01: el técnico asignado registra una visita ya iniciada como realizada, con su nota
+ok 82 - M-01: el técnico asignado registra una visita ya iniciada como realizada, con su nota
+  ---
+  duration_ms: 723.820919
+  type: 'test'
+  ...
+# Subtest: M-01: la nota es obligatoria y debe tener al menos 5 caracteres
+ok 83 - M-01: la nota es obligatoria y debe tener al menos 5 caracteres
+  ---
+  duration_ms: 26.653901
+  type: 'test'
+  ...
+# Subtest: M-01: no se puede registrar una visita que aún no comienza
+ok 84 - M-01: no se puede registrar una visita que aún no comienza
+  ---
+  duration_ms: 7.572279
+  type: 'test'
+  ...
+# Subtest: M-01: solo el técnico asignado puede registrarla; otro técnico, el cliente y el administrador no
+ok 85 - M-01: solo el técnico asignado puede registrarla; otro técnico, el cliente y el administrador no
+  ---
+  duration_ms: 26.719874
+  type: 'test'
+  ...
+# Subtest: M-01: una visita realizada o cancelada no se puede registrar de nuevo
+ok 86 - M-01: una visita realizada o cancelada no se puede registrar de nuevo
+  ---
+  duration_ms: 20.120798
+  type: 'test'
+  ...
+# Subtest: M-02: el cliente cancela su visita: deja de aparecer en su lista y libera el horario
+ok 87 - M-02: el cliente cancela su visita: deja de aparecer en su lista y libera el horario
+  ---
+  duration_ms: 28.454476
+  type: 'test'
+  ...
+# Subtest: M-02: el cliente cancela también una solicitud pendiente
+ok 88 - M-02: el cliente cancela también una solicitud pendiente
+  ---
+  duration_ms: 11.504069
+  type: 'test'
+  ...
+# Subtest: M-02: el cliente no puede cancelar la visita de otro cliente ni una que ya comenzó
+ok 89 - M-02: el cliente no puede cancelar la visita de otro cliente ni una que ya comenzó
+  ---
+  duration_ms: 14.664806
+  type: 'test'
+  ...
+# Subtest: M-02: el administrador cancela una visita vigente; el técnico no puede cancelar
+ok 90 - M-02: el administrador cancela una visita vigente; el técnico no puede cancelar
+  ---
+  duration_ms: 13.889721
+  type: 'test'
+  ...
+# Subtest: M-02: una visita cancelada o realizada no se puede cancelar
+ok 91 - M-02: una visita cancelada o realizada no se puede cancelar
+  ---
+  duration_ms: 17.406454
+  type: 'test'
+  ...
+# Subtest: M-02: cancelar una visita que no existe devuelve 404 y un identificador inválido, 400
+ok 92 - M-02: cancelar una visita que no existe devuelve 404 y un identificador inválido, 400
+  ---
+  duration_ms: 6.430972
+  type: 'test'
+  ...
+# Subtest: BD: las transiciones inválidas de una visita y una nota demasiado corta se rechazan
+ok 93 - BD: las transiciones inválidas de una visita y una nota demasiado corta se rechazan
+  ---
+  duration_ms: 30.912719
+  type: 'test'
+  ...
+1..93
+# tests 93
+# suites 0
+# pass 93
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8410.712176

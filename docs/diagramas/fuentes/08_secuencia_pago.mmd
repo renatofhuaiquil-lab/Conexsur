@@ -1,0 +1,38 @@
+sequenceDiagram
+  autonumber
+  actor C as Cliente (portal)
+  actor A as Administrador (panel)
+  participant API as API Express
+  participant BD as PostgreSQL
+
+  Note over C,BD: HU-14 · Pagar una boleta por transferencia con comprobante
+  C->>API: GET /api/pagos/instrucciones
+  API-->>C: datos de la cuenta y código de la boleta (CNX-000123) para la glosa
+  C->>API: POST /api/pagos/comprobantes (archivo JPG, PNG o PDF)
+  API->>API: tipo permitido, máximo 5 MB y firma del archivo coincide con el tipo
+  API->>BD: INSERT comprobante con hash SHA-256
+  API-->>C: 201 comprobante {id}
+  C->>API: POST /api/pagos/transferencia {boletaIds, monto, fecha, banco, nro. de operación, comprobanteId}
+  API->>BD: BEGIN
+  API->>API: boletas del cliente, por cobrar, monto exacto, fecha válida, menos de 3 rechazos
+  API->>BD: INSERT pago (en_revision) y pago_boletas
+  Note right of BD: Índices únicos parciales impiden reutilizar el número de operación, el comprobante o la boleta
+  API->>BD: auditoría y COMMIT
+  API-->>C: 201 pago en revisión (la boleta sigue pendiente)
+
+  Note over A,BD: HU-15 · Validar el pago contra la cartola del banco
+  A->>API: GET /api/pagos?estado=en_revision
+  A->>API: GET /api/pagos/:id/comprobante
+  alt el comprobante coincide con la cartola
+    A->>API: POST /api/pagos/:id/aprobar
+    API->>BD: el pago pasa a aprobado y las boletas a pagada, en una sola transacción
+    API-->>A: 200 aprobado
+  else no coincide
+    A->>API: POST /api/pagos/:id/rechazar {motivo}
+    API->>BD: el pago pasa a rechazado y la boleta sigue por cobrar
+    API-->>A: 200 rechazado (el cliente puede reintentar hasta 3 veces)
+  else el comprobante es falso
+    A->>API: POST /api/pagos/:id/fraude {motivo}
+    API->>BD: el pago pasa a fraude, el servicio del cliente queda cortado y se registra la auditoría
+    API-->>A: 200 con aviso: enviar un técnico al domicilio
+  end

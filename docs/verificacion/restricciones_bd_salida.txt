@@ -1,0 +1,51 @@
+VERIFICACIÓN DE LAS RESTRICCIONES DE LA BASE DE DATOS DE CONEXSUR
+Fecha de ejecución: 2026-12-01 01:25 (hora del servidor de ejecución)
+PostgreSQL: 16.15
+Base: vacía, con las migraciones 001, 002 y 003 aplicadas en orden
+Comando: psql -q -d <base> -f docs/verificacion/restricciones_bd.sql
+
+--- Prueba 1: dos visitas confirmadas que se cruzan para el mismo tecnico
+ERROR:  conflicting key value violates exclusion constraint "visitas_sin_cruce"
+--- Prueba 2: visita confirmada sin tecnico asignado
+ERROR:  new row for relation "visitas" violates check constraint "visitas_check1"
+--- Prueba 3: RUT con formato invalido
+ERROR:  new row for relation "clientes" violates check constraint "clientes_rut_check"
+--- Prueba 4: RUT duplicado
+ERROR:  duplicate key value violates unique constraint "clientes_rut_key"
+--- Prueba 5: monto de boleta no positivo
+ERROR:  new row for relation "boletas" violates check constraint "boletas_monto_clp_check"
+--- Prueba 6: transferencia sin comprobante
+ERROR:  new row for relation "pagos" violates check constraint "pagos_datos_transferencia"
+--- Prueba 7: pago en efectivo sin folio de recibo
+ERROR:  new row for relation "pagos" violates check constraint "pagos_datos_efectivo"
+--- Prueba 8: transferencia en estado por rendir (solo el efectivo puede estar por rendir)
+ERROR:  new row for relation "pagos" violates check constraint "pagos_por_rendir_solo_efectivo"
+--- Prueba 9: rechazar un pago sin indicar el motivo
+ERROR:  new row for relation "pagos" violates check constraint "pagos_motivo_obligatorio"
+--- Prueba 10: comprobante de mas de 5 MB
+ERROR:  new row for relation "comprobantes" violates check constraint "comprobantes_tamano_bytes_check"
+--- Prueba 11: archivo que no es JPG, PNG ni PDF
+ERROR:  new row for relation "comprobantes" violates check constraint "comprobantes_tipo_check"
+--- Prueba 12: mismo numero de operacion y banco (aunque cambie el comprobante)
+ERROR:  duplicate key value violates unique constraint "uq_pagos_operacion"
+--- Prueba 13: mismo comprobante (hash) con otro numero de operacion
+ERROR:  duplicate key value violates unique constraint "uq_pagos_comprobante"
+--- Prueba 14: segundo pago vigente para la misma boleta
+ERROR:  duplicate key value violates unique constraint "uq_boleta_pago_vigente"
+--- Prueba 15: transicion de estado no permitida (aprobado -> en revision)
+ERROR:  Transición de pago no permitida: aprobado -> en_revision
+--- Prueba 16: folio de recibo en efectivo repetido
+ERROR:  duplicate key value violates unique constraint "uq_pagos_folio_recibo"
+--- Control positivo: tras rechazar el pago con motivo, la boleta queda libre y el numero de operacion se puede reenviar
+  estado   | boletas_vigentes 
+-----------+------------------
+ rechazado |                0
+(1 row)
+
+Reenvio aceptado
+--- Transaccion revertida: no queda ningun dato de la demostracion
+ usuarios_demo 
+---------------
+             0
+(1 row)
+

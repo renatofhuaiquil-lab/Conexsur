@@ -1,0 +1,40 @@
+sequenceDiagram
+  autonumber
+  actor C as Cliente (portal)
+  actor A as Administrador (panel)
+  participant API as API Express
+  participant BD as PostgreSQL
+
+  Note over C,BD: HU-07 · Solicitar visita técnica
+  C->>API: GET /api/visitas/disponibilidad?fecha=AAAA-MM-DD
+  API->>BD: franjas del día y técnicos activos
+  BD-->>API: ocupación por hora
+  API-->>C: franjas disponibles (sin horas pasadas ni ocupadas)
+  C->>API: POST /api/visitas {tipo, motivo, fecha, hora}
+  API->>API: autenticar, autorizar(cliente), validar con zod
+  API->>BD: BEGIN
+  API->>BD: pg_advisory_xact_lock('agenda_visitas')
+  Note right of BD: Serializa las reservas simultáneas
+  API->>BD: ¿el cliente ya tiene una visita en esa hora?
+  API->>BD: ¿quedan técnicos libres en la franja?
+  alt hay conflicto
+    API-->>C: 409 "Ya tienes una visita en ese horario" o "Ese horario ya no está disponible"
+  else hay cupo
+    API->>BD: INSERT visita (estado solicitada) y auditoría
+    API->>BD: COMMIT
+    API-->>C: 201 visita con código VT-00001
+  end
+
+  Note over A,BD: HU-09 · Asignar técnico y confirmar la visita
+  A->>API: GET /api/visitas/pendientes
+  API-->>A: solicitudes por confirmar
+  A->>API: PATCH /api/visitas/:id/confirmar {tecnicoId}
+  API->>BD: BEGIN y bloqueo de la fila de la visita
+  API->>BD: UPDATE visita SET estado = confirmada, tecnico_id
+  alt el técnico ya tiene una visita confirmada que se cruza
+    BD-->>API: error 23P01 (restricción visitas_sin_cruce)
+    API-->>A: 409 "El técnico ya tiene una visita en ese horario"
+  else sin cruce
+    API->>BD: auditoría y COMMIT
+    API-->>A: 200 visita confirmada con su técnico
+  end
