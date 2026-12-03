@@ -1,49 +1,61 @@
-# Guía de inicio — CONEXSUR (MacBook)
+# Guía de inicio
 
-Sirve para: (1) instalar lo necesario, (2) ejecutar el sistema con Visual Studio Code, (3) subirlo a GitHub, (4) dejar el tablero de Jira igual que los Word y (5) poder explicar el código en la presentación.
+Sirve para instalar lo necesario, ejecutar CONEXSUR en el computador, correr las pruebas y recorrer el código para entenderlo o explicarlo. La arquitectura y las decisiones de diseño están en [ARQUITECTURA.md](ARQUITECTURA.md).
 
-Los videos son búsquedas de YouTube: revisé los títulos, no los vi completos. Si un video muestra otra versión, vale el paso a paso de esta guía.
+## Índice
 
----
+1. [Requisitos](#1-requisitos)
+2. [Instalar en macOS](#2-instalar-en-macos)
+3. [Ejecutar en modo desarrollo](#3-ejecutar-en-modo-desarrollo)
+4. [Ejecutar las pruebas](#4-ejecutar-las-pruebas)
+5. [Preparar una demostración](#5-preparar-una-demostración)
+6. [Ejecutar con Docker](#6-ejecutar-con-docker)
+7. [Recorrido del código](#7-recorrido-del-código)
+8. [Problemas frecuentes](#8-problemas-frecuentes)
 
-## 1. Instalar en el Mac (una sola vez, 40 a 60 minutos)
+## 1. Requisitos
 
-Abre la **Terminal** (`Cmd + Espacio`, escribe "Terminal"). Instala en este orden:
+| Programa | Versión | Para qué |
+| --- | --- | --- |
+| Node.js (incluye npm) | 22 o superior | API y cliente web |
+| PostgreSQL | 16 | Base de datos |
+| Git | cualquiera reciente | Control de versiones |
+| Navegador | Chrome o similar | Probar el cliente web (la revisión cruzada se hizo con Chrome) |
+| Visual Studio Code | opcional | Editar y recorrer el código |
+| Docker y Docker Compose | opcional | Solo para el despliegue con contenedores (sección 6) |
 
-| Orden | Programa | Versión | Cómo | Comprobar | Video |
-|---|---|---|---|---|---|
-| 1 | Git (herramientas de línea de comandos de Apple) | La que entrega Apple | En la Terminal: `xcode-select --install` → *Instalar* (5 a 20 minutos) | `git --version` | [Instalar git en Mac y subir proyectos de VSCode a GitHub](https://www.youtube.com/watch?v=2CT_OZSOTpQ) |
-| 2 | Node.js (incluye npm) | **22 LTS** (22.12 o superior) | nodejs.org → *Downloads* → elige **v22** (la página puede ofrecer otra por defecto) → instalador macOS `.pkg` | `node -v` (v22.x) y `npm -v` (10.x) | [Descargar e instalar Node.js en Mac (Apple Silicon)](https://www.youtube.com/watch?v=sJ1UpZdHt5Y) |
-| 3 | Visual Studio Code | Última estable | code.visualstudio.com → *Download for Mac* → descomprime y arrastra a *Aplicaciones* | Se abre | [Instalar Visual Studio Code en macOS](https://www.youtube.com/watch?v=tn-OsC3uvbI) |
-| 4 | PostgreSQL con **Postgres.app** | **16** (si no aparece, 17) | postgresapp.com → descarga → arrastra a *Aplicaciones* → ábrela → *Initialize* | Ícono de elefante en la barra de menú y servidor "Running" | [Cómo instalar PostgreSQL en tu Mac](https://www.youtube.com/watch?v=JYVnabdUp-0) y [Instalar PostgreSQL en macOS, rápido y fácil](https://www.youtube.com/watch?v=FtCS_3JuShA) |
+No hace falta instalar Express, React, Vite ni Tailwind por separado: las dependencias del proyecto se instalan con `npm install`.
 
-Después de Postgres.app, agrega `psql` y `createdb` a la Terminal (copia y pega, pide tu clave del Mac):
+## 2. Instalar en macOS
 
-```bash
-sudo mkdir -p /etc/paths.d && echo /Applications/Postgres.app/Contents/Versions/16/bin | sudo tee /etc/paths.d/postgresapp
-```
+Abre la Terminal (`Cmd + Espacio`, escribe «Terminal») e instala en este orden:
 
-Cierra y vuelve a abrir la Terminal, y comprueba con `psql --version`.
+1. **Git.** Ejecuta `xcode-select --install` y acepta. Comprueba con `git --version`.
+2. **Node.js 22 LTS.** En nodejs.org, descarga el instalador `.pkg` de la versión 22. Comprueba con `node -v` (debe decir `v22.x`) y `npm -v`.
+3. **PostgreSQL 16 con Postgres.app.** En postgresapp.com descarga la aplicación, arrástrala a *Aplicaciones*, ábrela y pulsa *Initialize*. Debe aparecer un elefante en la barra de menú con el servidor en estado *Running*.
+4. **`psql` y `createdb` en la Terminal.** Copia y pega (pide la clave del Mac):
 
-**No necesitas** Homebrew, Docker, React, Vite, Tailwind ni Express: las dependencias del proyecto se instalan solas con `npm install`.
+   ```bash
+   sudo mkdir -p /etc/paths.d && echo /Applications/Postgres.app/Contents/Versions/16/bin | sudo tee /etc/paths.d/postgresapp
+   ```
 
-**Cuentas:** GitHub (una por integrante), Jira (ya la tienes) y, para el Ciclo 2, Mercado Pago Developers.
+   Cierra y vuelve a abrir la Terminal, y comprueba con `psql --version`.
+5. **Visual Studio Code** (opcional), desde code.visualstudio.com.
 
-**Extensiones de VS Code** (opcionales; ESLint y Prettier se configuran en el Ciclo 3): Tailwind CSS IntelliSense, Prettier, ESLint.
+En Windows o Linux se instalan Node.js 22 y PostgreSQL 16 con sus instaladores oficiales; el resto de los pasos es igual.
 
-## 2. Abrir el proyecto y ejecutarlo (25 a 40 minutos)
+## 3. Ejecutar en modo desarrollo
 
-1. Descomprime `conexsur_proyecto.zip`. En VS Code: *File → Open Folder…* y elige la carpeta `conexsur`.
-2. Abre la terminal integrada con ``Ctrl + ` `` (control y la tecla de acento grave).
-3. Crea las dos bases de datos (Postgres.app debe estar corriendo):
+1. Clona o descarga el repositorio y ábrelo en la Terminal (o en VS Code con *File → Open Folder…*).
+2. Crea las dos bases de datos (con PostgreSQL en ejecución) y anota tu usuario del sistema:
 
    ```bash
    createdb conexsur
    createdb conexsur_test
-   whoami                           # anota tu usuario del Mac
+   whoami
    ```
 
-4. Configura la API:
+3. Configura la API:
 
    ```bash
    cd server
@@ -51,137 +63,109 @@ Cierra y vuelve a abrir la Terminal, y comprueba con `psql --version`.
    cp .env.test.example .env.test
    ```
 
-   Abre `server/.env` y cambia dos líneas (Postgres.app no usa clave en conexiones locales):
-   - `DATABASE_URL=postgresql://TU_USUARIO@localhost:5432/conexsur` (el usuario que mostró `whoami`)
-   - `JWT_SECRETO=` pega el resultado de `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`
+   En `server/.env` cambia dos líneas:
+   - `DATABASE_URL=postgresql://TU_USUARIO@localhost:5432/conexsur` (con Postgres.app no hace falta clave en conexiones locales; si tu instalación usa una, agrégala: `usuario:clave@`).
+   - `JWT_SECRETO=` con el resultado de `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`.
 
-   En `server/.env.test` cambia solo `DATABASE_URL=postgresql://TU_USUARIO@localhost:5432/conexsur_test`.
+   En `server/.env.test` cambia solo `DATABASE_URL=postgresql://TU_USUARIO@localhost:5432/conexsur_test`. Las variables `TRANSFERENCIA_*` de `.env` tienen valores de ejemplo para desarrollo.
 
-5. Instala, crea las tablas, carga datos de demostración y arranca la API:
+4. Instala, crea las tablas, carga los datos de demostración y arranca la API:
 
    ```bash
    npm install
-   npm run migrar
-   npm run semilla
-   npm run dev                      # API en http://localhost:3000
+   npm run migrar          # aplica server/db/*.sql
+   npm run semilla         # usuarios, clientes, visitas, boletas, productos y pedidos de demostración
+   npm run dev             # API en http://localhost:3000
    ```
 
-6. Abre una **segunda terminal** (botón **+** del panel de terminal) y arranca el cliente:
+5. En una segunda terminal, arranca el cliente web:
 
    ```bash
    cd client
    npm install
-   npm run dev                      # Aplicación en http://localhost:5173
+   npm run dev             # aplicación en http://localhost:5173
    ```
 
-7. Abre `http://localhost:5173` (con `localhost`, no `127.0.0.1`). Usuarios de demostración, todos con clave `Demo1234!`:
-   - `admin@conexsur.cl`: administrador (resumen, clientes, calendario)
-   - `tecnico@conexsur.cl`: técnico (su agenda)
-   - `cliente@conexsur.cl`: cliente (portal móvil)
+6. Abre `http://localhost:5173` (con `localhost`, no con `127.0.0.1`). La clave de todos los usuarios de demostración es `Demo1234!`:
 
-8. En la primera terminal (detén la API con `Ctrl + C` si quieres) ejecuta `npm test`. Deben salir 27 pruebas aprobadas.
+   | Correo | Rol | Qué ve |
+   | --- | --- | --- |
+   | `admin@conexsur.cl` | Administrador | Resumen, clientes, calendario técnico y pagos |
+   | `tecnico@conexsur.cl`, `tecnico2@conexsur.cl` | Técnico | Su agenda |
+   | `cliente@conexsur.cl` | Cliente | Portal: inicio, visitas y pagos |
 
-**Problemas frecuentes**
-- *`command not found: node` o `psql`*: cierra y abre de nuevo la Terminal y VS Code.
+   En el modo de desarrollo, la pantalla de inicio de sesión muestra botones que cargan el correo y la clave de estas cuentas (después se pulsa Ingresar); en la versión compilada no aparecen. La clave `Demo1234!` existe solo en los datos de demostración, y `npm run semilla` se bloquea en producción.
+
+Para volver a los datos de demostración originales: `cd server && npm run semilla -- --limpiar` (borra los datos de la base de desarrollo). Para probar el cierre de una visita por el técnico hace falta una visita confirmada que ya haya comenzado: la semilla deja una el jueves a las 08:00, y desde esa hora el técnico puede registrarla como realizada.
+
+## 4. Ejecutar las pruebas
+
+Desde `server`, con `server/.env.test` apuntando a la base `conexsur_test`:
+
+```bash
+npm test                    # 93 pruebas sobre PostgreSQL real (unos 8 segundos)
+npm run lint                # ESLint
+npm run format:check        # Prettier
+```
+
+Las pruebas **borran** los datos de la base indicada en `.env.test`: nunca debe apuntar a la base de desarrollo. El cliente tiene `npm run lint`, `npm run format:check` y `npm run build`, pero no pruebas automáticas propias.
+
+La estrategia completa, los comandos de las verificaciones de restricciones y de concurrencia, y los resultados están en [PRUEBAS.md](PRUEBAS.md).
+
+## 5. Preparar una demostración
+
+Para mostrar el sistema en un computador sin servidor ni HTTPS, usa el modo de desarrollo (sección 3):
+
+1. Deja los datos en su estado inicial: `cd server && npm run semilla -- --limpiar`.
+2. Arranca la API (`npm run dev` en `server`) y el cliente (`npm run dev` en `client`).
+3. Abre `http://localhost:5173` y usa los botones de cuentas de demostración (administrador, técnico y cliente) y luego Ingresar. Para tener los tres roles abiertos a la vez, usa perfiles distintos del navegador o ventanas de incógnito: la sesión va en una cookie y un mismo navegador conserva una sola.
+4. Para probar un pago completo: con el cliente, en Pagos, pagar la boleta por transferencia subiendo cualquier imagen JPG o PNG como comprobante; con el administrador, en Pagos, abrir el pago y aprobarlo.
+
+En producción la cookie de sesión lleva el atributo `Secure` y exige HTTPS; por eso la demostración local se hace en modo de desarrollo. Ver [DESPLIEGUE_HTTPS.md](DESPLIEGUE_HTTPS.md).
+
+## 6. Ejecutar con Docker
+
+```bash
+cp .env.example .env        # completar claves y los datos de la cuenta que recibe las transferencias
+docker compose up -d --build
+```
+
+Levanta cuatro servicios: `db` (PostgreSQL, sin puerto expuesto), `api`, `respaldo` (copia diaria de la base) y `web` (Nginx con el cliente). La API se ejecuta con `NODE_ENV=production`, por lo que necesita HTTPS: ver [DESPLIEGUE_HTTPS.md](DESPLIEGUE_HTTPS.md). Si falta alguna variable `TRANSFERENCIA_*`, Docker Compose no inicia.
+
+## 7. Recorrido del código
+
+El código de la API sigue el patrón `rutas → controlador → servicio → repositorio` (más `esquemas` con zod). El SQL vive solo en los repositorios. Un orden de lectura que va de lo más estable a lo más visible:
+
+1. `server/db/001_schema.sql` y `003_pagos_manuales.sql`: tablas, restricciones (en especial `visitas_sin_cruce`), índices únicos parciales y el disparador de transiciones de pago. Ver [MODELO_DE_DATOS.md](MODELO_DE_DATOS.md).
+2. `server/src/app.js` y `server/src/middlewares/`: por dónde pasa cada solicitud (sesión, rol, validación, `Origin`, errores).
+3. `server/src/modulos/auth/`: inicio de sesión, hash con scrypt, bloqueo por intentos y cookie `httpOnly`.
+4. `server/src/modulos/visitas/`: franjas libres y cómo se evita que dos solicitudes tomen la misma.
+5. `server/src/modulos/boletas/` y `pagos/`: transferencia con comprobante, efectivo con recibo, revisión del administrador y control del fraude. Ver [PAGOS.md](PAGOS.md).
+6. `client/src/App.jsx`, `contexto/AuthContexto.jsx` y `componentes/RutaProtegida.jsx`: rutas por rol.
+7. `client/src/paginas/portal/NuevaVisita.jsx`, `componentes/CalendarioSemanal.jsx`, `componentes/PagoTransferencia.jsx` y `componentes/DetallePago.jsx`.
+8. `server/tests/`: una prueba por criterio de aceptación; el nombre lleva el código de la historia.
+
+El mapa completo del código está en [ARQUITECTURA.md](ARQUITECTURA.md) (sección 11) y la referencia de los 43 endpoints en [API.md](API.md).
+
+Preguntas para ensayar con las propias palabras:
+
+- ¿Por qué la sesión va en una cookie `httpOnly` y no en `localStorage`?
+- ¿Qué pasa si dos clientes piden el último horario al mismo tiempo?
+- ¿Cómo se evita que un técnico tenga dos visitas a la misma hora?
+- ¿Por qué el monto de un pago lo define la boleta y no el navegador?
+- ¿Qué impide pagar dos veces la misma boleta, o reutilizar el mismo comprobante?
+- ¿Qué ocurre cuando el administrador marca un comprobante como falso?
+- ¿Por qué hay capas (ruta, controlador, servicio, repositorio) y qué hace cada una?
+- ¿Qué verifica cada nivel de prueba y qué no se verificó?
+
+El uso de asistentes de IA en el proyecto está declarado en el Anexo A del informe final.
+
+## 8. Problemas frecuentes
+
+- *`command not found: node`, `psql` o `createdb`*: cierra y abre de nuevo la Terminal y VS Code.
 - *`role "..." does not exist`*: el usuario de `DATABASE_URL` no es el de `whoami`.
 - *`connection refused` a PostgreSQL*: abre Postgres.app y pulsa *Start*.
 - *«Origen no permitido» al iniciar sesión*: abriste el sitio con `127.0.0.1`; usa `localhost`.
+- *`Configuración inválida` al arrancar la API*: falta una variable de `.env` o `JWT_SECRETO` tiene menos de 32 caracteres.
+- *Las pruebas fallan con errores de conexión*: revisa `server/.env.test` y que exista la base `conexsur_test`.
 - *Volver a los datos de demostración*: en `server`, `npm run semilla -- --limpiar`.
-
-## 3. Subir el código a GitHub (20 a 30 minutos)
-
-Videos: [Subir un proyecto local a GitHub desde VS Code en menos de 6 minutos](https://www.youtube.com/watch?v=2hcjEB-Mn7M) y [Conectar VS Code con GitHub desde cero](https://www.youtube.com/watch?v=lD6L0YqBS5w).
-
-1. Cada integrante tiene su cuenta en github.com. Uno crea el repositorio y agrega al otro en *Settings → Collaborators*.
-2. Identidad **real** en Git (así los commits quedan a tu nombre). En la Terminal:
-
-   ```bash
-   git config --global user.name "Tu Nombre"
-   git config --global user.email "tu-correo@duocuc.cl"
-   ```
-
-3. Camino más simple: en VS Code abre el ícono *Source Control* → **Initialize Repository** → revisa que en la lista de cambios **no** aparezcan `.env` ni `node_modules` → escribe un mensaje ("Base del proyecto: API, esquema y cliente") → **Commit** → **Publish Branch** → inicia sesión con GitHub en el navegador → elige repositorio **privado**.
-4. Para cada historia nueva, usa una rama y un Pull Request revisado por la otra persona (parte de la Definición de terminado):
-
-   ```bash
-   git checkout -b feature/hu-14-pago-mercadopago
-   git add . && git commit -m "HU-14: crear preferencia de pago en el servidor"
-   git push -u origin feature/hu-14-pago-mercadopago
-   ```
-
-Regla de oro: `.env` y `.env.test` nunca se suben (el `.gitignore` ya los excluye). Si se sube una clave por error, se cambia de inmediato.
-
-## 4. Tablero de Jira: dejarlo igual que los Word (20 a 30 minutos)
-
-Videos: [Configura tu tablero en Jira](https://www.youtube.com/watch?v=Ez52IPHrrOY), [Cómo crear una columna en un tablero Jira](https://www.youtube.com/watch?v=1pPhicT2mJA) y [Cómo aplicar los límites WIP en Jira](https://www.youtube.com/watch?v=lf2Vc0N0gxU).
-
-El Word dice que el tablero es la fuente vigente, así que el tablero debe mostrar este estado. Si ya cargaste las 21 historias, solo hay que moverlas; no vuelvas a importar el CSV (duplicaría tarjetas).
-
-| Columna | Historias |
-|---|---|
-| Backlog | HU-02, 05, 06, 10, 11, 16, 17, 18, 19, 20, 21 |
-| Seleccionado | HU-14, HU-15 |
-| En Progreso (máx. 2) | vacía |
-| Pruebas (QA) | HU-01, 03, 04, 07, 08, 09, 12, 13 |
-| Terminado | vacía |
-
-1. Columnas con esos nombres: en el tablero, *Configuración del tablero → Columnas* (el menú puede variar según la versión de Jira).
-2. Límite de WIP: en la misma pantalla, restricción máxima de **2** para En Progreso.
-3. Las tareas del Ciclo 1 (sección 12 del Word) van como subtareas dentro de cada historia. Las de HU-14, HU-15 y HU-21 se desglosan cuando empiece su ciclo.
-4. No muevas tarjetas a Terminado para simular avance: Jira guarda la fecha de cada cambio. Una tarjeta pasa a Terminado cuando la otra persona la revisó y la aprobó.
-5. Para la entrega: captura de pantalla del tablero completo, una por día.
-
-## 5. Daily (15 minutos, mañana mismo)
-
-Reunión corta de verdad —llamada o en persona— y registren lo que realmente dijeron. Tres preguntas: ¿qué se terminó desde la última vez?, ¿qué se hará hasta la próxima?, ¿qué bloquea el avance? Revisen además cuántas tarjetas hay en En Progreso.
-
-Anótenlo en la tabla de la sección 13 del documento de gestión (fecha, terminado, a hacer, bloqueos, WIP, tarjetas) con la captura del tablero del día. El registro parte el 13 de octubre de 2026, como dice el documento. No se completan fechas anteriores: el registro es evidencia de lo que pasó y puede contrastarse con el tablero y los commits de GitHub.
-
-## 6. Cómo explicar el código en la presentación (unas 2 horas por persona)
-
-El proyecto usa la pila aprobada por la docente (React, Tailwind, Node/Express, PostgreSQL). Lo que importa es que **ustedes lo entiendan y lo puedan defender**. Recorran el código en este orden:
-
-1. `server/db/001_schema.sql`: tablas y restricciones (en especial `visitas_sin_cruce` y los índices únicos de pagos).
-2. `server/src/app.js` y `server/src/middlewares/`: por dónde pasa cada solicitud.
-3. `server/src/modulos/auth/`: login, hash con scrypt, bloqueo por intentos, cookie httpOnly.
-4. `server/src/modulos/visitas/`: cálculo de franjas libres y cómo se evita que dos clientes tomen la misma.
-5. `client/src/App.jsx`, `contexto/AuthContexto.jsx` y `componentes/RutaProtegida.jsx`: rutas por rol.
-6. `client/src/paginas/portal/NuevaVisita.jsx` y `componentes/CalendarioSemanal.jsx`.
-
-Preguntas para ensayar con sus propias palabras:
-- ¿Por qué la sesión va en una cookie httpOnly y no en localStorage?
-- ¿Qué pasa si dos clientes piden el último horario al mismo tiempo?
-- ¿Cómo se evita que un técnico tenga dos visitas a la misma hora?
-- ¿Por qué el monto del pago lo define el servidor y no el navegador?
-- ¿Por qué hay capas (ruta, controlador, servicio, repositorio)?
-- ¿Qué hace cada prueba automática y cómo se ejecutan?
-
-Si el curso tiene política sobre el uso de herramientas de IA, revísenla y declaren el apoyo como ahí se pida.
-
-## 7. Plan de mañana (miércoles 14 de octubre)
-
-| Bloque | Duración |
-|---|---|
-| Instalar los 4 programas (sección 1) | 40 a 60 min |
-| Ejecutar el sistema y `npm test` (sección 2) | 25 a 40 min |
-| Subir a GitHub (sección 3) | 20 a 30 min |
-| Ajustar el tablero de Jira (sección 4) | 20 a 30 min |
-| Recorrer el código (sección 6) | 2 a 3 h |
-| Revisión cruzada: probar los módulos del otro | 1 a 1,5 h |
-| Daily y captura del tablero | 20 min |
-| Completar los campos amarillos de los Word | 30 a 45 min |
-| Revisión final de los Word y ensayo del video | 45 a 60 min |
-| **Total por persona** | **6,5 a 9,5 h** |
-
-Orden sugerido: instalar y ejecutar primero (así se detectan problemas temprano), después GitHub y Jira, y dejar la tarde para leer código y revisar. El jueves en la mañana queda para el cierre y la entrega. Si Tomás hace en paralelo la parte de Jira y los campos de los Word, el total para cada uno baja a unas 5 a 7 horas.
-
-## 8. Lo que viene
-
-**Ciclo 2 (hasta el 30 de octubre): pagos con Mercado Pago**
-1. Crear cuenta en *Mercado Pago Developers* → *Tus integraciones* → aplicación con *Checkout Pro*.
-2. Copiar el **Access Token de prueba** a `MP_ACCESS_TOKEN` y definir `MP_WEBHOOK_SECRETO`.
-3. Crear usuarios de prueba (comprador y vendedor) desde el panel.
-4. Para recibir el webhook en el computador hace falta una URL pública temporal (por ejemplo `cloudflared` o `ngrok`).
-5. Implementar el módulo `pagos` con el mismo patrón que `visitas`, siguiendo el flujo de la sección 14.7 del documento de arquitectura.
-
-**Ciclo 3 (2 al 13 de noviembre):** despliegue con Docker Compose en un servidor, HTTPS, respaldo diario de la base, prueba de aceptación con CONEXSUR (HU-21), ESLint y Prettier, y video final.
